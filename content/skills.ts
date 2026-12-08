@@ -55,8 +55,9 @@ export const skillGroups = [
       { id: "dns-mail", label: { pl: "DNS i poczta (SPF, DKIM, DMARC, MX)", en: "DNS and email (SPF, DKIM, DMARC, MX)" } },
       { id: "bitwarden", label: { pl: "Bitwarden", en: "Bitwarden" } },
       { id: "chrome-enterprise", label: { pl: "Chrome Enterprise", en: "Chrome Enterprise" } },
-      { id: "security", label: { pl: "Bezpieczeństwo IT (audyt CISA ScubaGoggles, 2FA)", en: "IT security (CISA ScubaGoggles audit, 2FA)" } },
-      { id: "gcp", label: { pl: "Google Cloud (w nauce)", en: "Google Cloud (learning)" } },
+      { id: "security", label: { pl: "Bezpieczeństwo IT (wzorzec CISA SCuBA, 2FA)", en: "IT security (CISA SCuBA baseline, 2FA)" } },
+      { id: "gcp", label: { pl: "Google Cloud (organizacja, IAM, polityki)", en: "Google Cloud (organization, IAM, policies)" } },
+      { id: "oracle", label: { pl: "Oracle Cloud (instancja ARM)", en: "Oracle Cloud (ARM instance)" } },
     ],
   },
   {
