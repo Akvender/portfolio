@@ -35,7 +35,7 @@ const content = {
       title: "Student informatyki, wdrożenia od 2025 roku.",
       paragraphs: [
         "Pierwsze automatyzacje składałem w 2022 roku na kursie Zero2Junior, jeszcze w Integromacie (dziś Make). Komercyjnie pracuję od 2025 roku: najpierw ponad rok w call center, gdzie budowałem transkrypcję i analizę rozmów, od lipca 2026 roku w agencji marketingowej, a obok mam własne zlecenia. Równolegle studiuję informatykę na Politechnice Łódzkiej.",
-        "Najwięcej nauczył mnie jeden błąd. W systemie dla klinik dentystycznych, który utrzymuję, SMS-y follow-up przez trzy miesiące nie wychodziły i nikt tego nie widział. Dziś przy każdym wdrożeniu od razu planuję, jak sprawdzę, że system naprawdę robi swoje.",
+        "Każde wdrożenie planuję tak, żeby od startu było wiadomo, czy system naprawdę robi swoje: sprawdzam go przed uruchomieniem i monitoruję od pierwszego dnia.",
         "Z agentami AI pracuję codziennie, ale na krótkiej smyczy: kolejne instancje systemu dla klinik odtwarzają na stagingu, a produkcję uruchamiam sam. Kod pisany z Claude Code traktuję jak własny: każda zmiana przechodzi przez pull request i osobny przegląd. Serwery stawiam na Linuksie i w Dockerze, a bezpieczeństwa uczę się na TryHackMe, bo wszystko, co wdrażam, jest dostępne z internetu.",
       ],
       steps: [
@@ -89,7 +89,7 @@ const content = {
       title: "Computer science student, shipping since 2025.",
       paragraphs: [
         "I put together my first automations in 2022 on the Zero2Junior course, still in Integromat (now Make). I've worked commercially since 2025: first for over a year at a call center, where I built call transcription and analysis, since July 2026 at a marketing agency, plus my own freelance projects. I'm also studying computer science at Lodz University of Technology.",
-        "One bug taught me the most. In the dental-clinic system I maintain, follow-up texts didn't go out for three months and nobody noticed. Now, on every deployment, I plan from the start how I'll check that the system actually does its job.",
+        "I plan every deployment so that from launch it's clear whether the system actually does its job: I check it before it goes live and monitor it from day one.",
         "I work with AI agents every day, but on a short leash: they recreate new instances of the clinic system on staging, and I launch production myself. I treat code written with Claude Code as my own: every change goes through a pull request and a separate review. I run servers on Linux and Docker, and I'm learning security on TryHackMe, because everything I deploy is reachable from the internet.",
       ],
       steps: [

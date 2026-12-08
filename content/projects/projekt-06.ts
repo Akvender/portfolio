@@ -7,13 +7,13 @@ import type { Project } from "./types";
  */
 export const projekt06: Project = {
   slug: "agenci-ai",
-  number: "05",
+  number: "06",
   title: "Agenci AI w mojej pracy",
   description: "Zestaw agentów, którzy piszą i sprawdzają dokumentację, pilnują serwerów, robią research i układają plan tygodnia z nagrań głosowych.",
   lead: "Agentów AI buduję tam, gdzie powtarzalna praca polega na czytaniu, sprawdzaniu i porządkowaniu informacji. Każdy agent ma jedno zadanie i tylko takie uprawnienia, jakich do niego potrzebuje. W dokumentacji zmian agent, który pisze, nie ocenia własnej pracy: robi to osobny agent.",
   year: "",
   tags: ["Agenci AI", "Narzędzia wewnętrzne"],
-  skills: ["agents", "llm", "speech", "python", "api", "linux", "monitoring"],
+  skills: ["agents", "llm", "speech", "python", "api", "linux", "monitoring", "workspace", "security"],
   flow: ["Zadanie lub zmiana w kodzie", "Agent z wąskimi uprawnieniami", "Raport, dokumentacja lub plan"],
   flowIcons: ["tasks", "brain", "note"],
   featured: false,
@@ -44,6 +44,18 @@ export const projekt06: Project = {
       type: "impact",
       title: "Weryfikacja to kontrola, nie gwarancja.",
       text: "Autor tekstu nie ocenia własnej pracy. Rozbieżności między dokumentacją a kodem ma wychwycić osobny weryfikator razem ze skryptem. To dodatkowy mechanizm kontroli. Nie gwarantuje, że dokumentacja jest bezbłędna.",
+    },
+    {
+      type: "solution",
+      title: "Przykład z produkcji: administracja IT agencji z agentami.",
+      modulesTitle: "Zasady pracy",
+      intro: "Przy przejściu agencji marketingowej na Google Workspace pracowałem z agentami na żywym systemie firmy. Agenci przygotowywali i wykonywali zmiany, ale każdą zatwierdzałem ja.",
+      modules: [
+        { title: "Osobny agent na obszar", text: "Poczta i Workspace, menedżer haseł i chmura mają osobne sesje z własnym kontekstem i dokumentacją." },
+        { title: "Research od dwóch dostawców", text: "Przed większą decyzją dwa modele różnych dostawców AI robią research niezależnie, każdy do swojego pliku. Potem porównuję wyniki: co się zgadza, gdzie się różnią i co jest faktem, a co założeniem." },
+        { title: "Agent klika, człowiek zatwierdza", text: "Agent prowadzi zmianę w konsoli administratora przez przeglądarkę. Hasła wpisuję sam, a każdą zmianę zatwierdzam przed zapisaniem." },
+        { title: "Dziennik zmian", text: "Każda zmiana trafia do dziennika: co zmieniono, jak to sprawdzono i jak to cofnąć. Zmiany na żywym systemie firmy są dzięki temu bezpieczne, a każdą da się cofnąć." },
+      ],
     },
     {
       type: "results",
@@ -92,6 +104,18 @@ export const projekt06: Project = {
         type: "impact",
         title: "Verification is a check, not a guarantee.",
         text: "The author of the text never reviews its own work. A separate verifier, together with a script, is there to catch mismatches between the documentation and the code. It is an extra control mechanism. It does not guarantee the documentation is error-free.",
+      },
+      {
+        type: "solution",
+        title: "A production example: an agency's IT administration with agents.",
+        modulesTitle: "Working rules",
+        intro: "When a marketing agency moved to Google Workspace, I worked with agents on the company's live system. The agents prepared and carried out changes, but I approved every one of them.",
+        modules: [
+          { title: "One agent per area", text: "Email and Workspace, the password manager and the cloud each have a separate session with their own context and documentation." },
+          { title: "Research from two vendors", text: "Before a bigger decision, models from two different AI vendors research it independently, each into its own file. Then I compare the results: what matches, where they differ, and what is fact versus assumption." },
+          { title: "The agent clicks, a human approves", text: "The agent carries out the change in the admin console through the browser. I type passwords myself and approve every change before it is saved." },
+          { title: "Change log", text: "Every change goes into a log: what changed, how it was verified and how to roll it back. That makes changes on the company's live system safe, and every one of them can be rolled back." },
+        ],
       },
       {
         type: "results",

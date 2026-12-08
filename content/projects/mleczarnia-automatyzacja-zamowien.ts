@@ -7,7 +7,7 @@ import type { Project } from "./types";
  */
 export const mleczarnia: Project = {
   slug: "mleczarnia-automatyzacja-zamowien",
-  number: "03",
+  number: "04",
   title: "Cyfrowa karta zamówień dla mleczarni",
   description: "Projektujemy cyfrowy obieg zamówień dla mleczarni, od karty zamówienia po import dokumentów WZ do Comarch Optima.",
   lead: "Mała, lokalna mleczarnia z województwa łódzkiego. Zamówienie przechodzi przez telefon, kartkę, skan, wydruk i ręczny wpis do Comarch. Budujemy system, który zamienia to w jeden cyfrowy obieg, bez zmieniania tego, co działa.",
