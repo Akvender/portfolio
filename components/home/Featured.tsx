@@ -9,7 +9,7 @@ import { container, h2 } from "@/lib/ui";
 export type FeaturedProject = { slug: string; title: string; description: string; status: string };
 
 /**
- * Wybrane realizacje: krótki pas trzech projektów (pole `featured`) ze statusem, tuż pod hero.
+ * Wybrane realizacje: krótki pas projektów (pole `featured`) ze statusem, tuż pod hero. Przy czterech: 2 kolumny na tablecie, 4 na szerokim ekranie.
  * Pełna lista sześciu zostaje w mapie umiejętności poniżej.
  */
 export function Featured({ projects, total, lang }: { projects: FeaturedProject[]; total: number; lang: Lang }) {
@@ -32,7 +32,7 @@ export function Featured({ projects, total, lang }: { projects: FeaturedProject[
           </div>
         </Reveal>
 
-        <RevealGroup as="ul" className="grid gap-4 md:grid-cols-3">
+        <RevealGroup as="ul" className={`grid gap-4 ${projects.length === 4 ? "md:grid-cols-2 xl:grid-cols-4" : "md:grid-cols-3"}`}>
           {projects.map((p) => (
             <RevealItem as="li" key={p.slug} className="group relative flex min-w-0 flex-col gap-4 rounded-xs border border-border bg-white p-6 transition-colors duration-200 hover:border-ink focus-within:border-ink">
               <StatusBadge status={p.status} label={t.status} />

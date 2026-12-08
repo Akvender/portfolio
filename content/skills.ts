@@ -42,7 +42,21 @@ export const skillGroups = [
     icon: "pulse",
     skills: [
       { id: "meta", label: { pl: "Meta (formularze, Pixel, Conversions API)", en: "Meta (lead forms, Pixel, Conversions API)" } },
+      { id: "gtm", label: { pl: "Google Tag Manager", en: "Google Tag Manager" } },
       { id: "wordpress", label: { pl: "WordPress", en: "WordPress" } },
+    ],
+  },
+  {
+    title: { pl: "Administracja IT i bezpieczeństwo", en: "IT administration and security" },
+    icon: "users",
+    skills: [
+      { id: "workspace", label: { pl: "Administracja Google Workspace", en: "Google Workspace administration" } },
+      { id: "gam", label: { pl: "GAM (CLI do Workspace)", en: "GAM (Workspace CLI)" } },
+      { id: "dns-mail", label: { pl: "DNS i poczta (SPF, DKIM, DMARC, MX)", en: "DNS and email (SPF, DKIM, DMARC, MX)" } },
+      { id: "bitwarden", label: { pl: "Bitwarden", en: "Bitwarden" } },
+      { id: "chrome-enterprise", label: { pl: "Chrome Enterprise", en: "Chrome Enterprise" } },
+      { id: "security", label: { pl: "Bezpieczeństwo IT (audyt CISA ScubaGoggles, 2FA)", en: "IT security (CISA ScubaGoggles audit, 2FA)" } },
+      { id: "gcp", label: { pl: "Google Cloud (w nauce)", en: "Google Cloud (learning)" } },
     ],
   },
   {
@@ -57,6 +71,7 @@ export const skillGroups = [
       { id: "linux", label: { pl: "Linux", en: "Linux" } },
       { id: "postgres", label: { pl: "PostgreSQL", en: "PostgreSQL" } },
       { id: "monitoring", label: { pl: "Monitoring: Prometheus i Grafana", en: "Monitoring: Prometheus and Grafana" } },
+      { id: "backup", label: { pl: "Kopie zapasowe poza serwerem", en: "Off-site backups" } },
     ],
   },
 ] as const;

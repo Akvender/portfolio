@@ -3,7 +3,7 @@ import type { Project } from "./types";
 /** Generator grafik produktowych. Bez galerii, dopóki nie ma zgody na publikację grafik klienta. */
 export const projekt02: Project = {
   slug: "generator-grafik-produktowych",
-  number: "04",
+  number: "05",
   title: "Generator grafik produktowych dla e-commerce",
   description: "Zbudowałem narzędzie, które generuje grafiki do sklepu i reklam na podstawie danych produktu. Powstało dzięki niemu 400 grafik.",
   lead: "Sklep internetowy z wąskiej, specjalistycznej branży potrzebował dużej liczby spójnych grafik produktowych. Zbudowałem narzędzie, które tworzy je z danych produktu przy użyciu modeli do generowania obrazów.",
