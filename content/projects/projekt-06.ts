@@ -54,7 +54,7 @@ export const projekt06: Project = {
         { title: "Osobny agent na obszar", text: "Poczta i Workspace, menedżer haseł i chmura mają osobne sesje z własnym kontekstem i dokumentacją." },
         { title: "Research od dwóch dostawców", text: "Przed większą decyzją dwa modele różnych dostawców AI robią research niezależnie, każdy do swojego pliku. Potem porównuję wyniki: co się zgadza, gdzie się różnią i co jest faktem, a co założeniem." },
         { title: "Agent klika, człowiek zatwierdza", text: "Agent prowadzi zmianę w konsoli administratora przez przeglądarkę. Hasła wpisuję sam, a każdą zmianę zatwierdzam przed zapisaniem." },
-        { title: "Dziennik zmian", text: "Każda zmiana trafia do dziennika: co zmieniono, jak to sprawdzono i jak to cofnąć. Błędy agentów zapisuję w rejestrze razem z regułą, która ma zapobiec powtórce." },
+        { title: "Dziennik zmian", text: "Każda zmiana trafia do dziennika: co zmieniono, jak to sprawdzono i jak to cofnąć. Zmiany na żywym systemie firmy są dzięki temu bezpieczne, a każdą da się cofnąć." },
       ],
     },
     {
@@ -114,7 +114,7 @@ export const projekt06: Project = {
           { title: "One agent per area", text: "Email and Workspace, the password manager and the cloud each have a separate session with their own context and documentation." },
           { title: "Research from two vendors", text: "Before a bigger decision, models from two different AI vendors research it independently, each into its own file. Then I compare the results: what matches, where they differ, and what is fact versus assumption." },
           { title: "The agent clicks, a human approves", text: "The agent carries out the change in the admin console through the browser. I type passwords myself and approve every change before it is saved." },
-          { title: "Change log", text: "Every change goes into a log: what changed, how it was verified and how to roll it back. Agent mistakes go into a register together with the rule meant to prevent a repeat." },
+          { title: "Change log", text: "Every change goes into a log: what changed, how it was verified and how to roll it back. That makes changes on the company's live system safe, and every one of them can be rolled back." },
         ],
       },
       {
