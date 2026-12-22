@@ -24,7 +24,7 @@ const content = {
   pl: {
     hero: {
       title: "Agenci AI i automatyzacje, nad którymi masz kontrolę.",
-      lead: "Łączę systemy, z których firma już korzysta, i oddaję AI powtarzalną pracę: czytanie zgłoszeń, przepisywanie danych, przygotowanie odpowiedzi. Ważne decyzje zostają po stronie ludzi. Pracuję z Łodzi i zdalnie.",
+      lead: "Łączę AI z programami, których firma już używa, na przykład z pocztą, bazą klientów czy systemem zamówień. AI czyta zgłoszenia, sprawdza dane i przygotowuje odpowiedzi, a ważne decyzje podejmuje człowiek. Pracuję z Łodzi i zdalnie.",
       photo,
       photoAlt: "Robert Świeboda — portret na ciemnym tle",
     },
@@ -32,11 +32,11 @@ const content = {
       /** Zdjęcie przy pracy; pusty = sekcja w jednej kolumnie. */
       photo: "",
       photoAlt: "",
-      title: "Zaczynam od procesu, nie od narzędzia.",
+      title: "O mnie",
       paragraphs: [
         "Komercyjnie pracuję od 2025 roku. Przez ponad rok budowałem system transkrypcji i analizy rozmów dla call center, a od lipca 2026 roku pracuję w agencji marketingowej i prowadzę własne projekty. Studiuję informatykę na Politechnice Łódzkiej.",
-        "Prowadzę wdrożenia od analizy procesu po utrzymanie: ustalam zakres z klientem, dobieram narzędzia, łączę systemy i odpowiadam za ich działanie po uruchomieniu. Od ponad roku koordynuję też obsługę techniczną zawodów pływackich.",
-        "Kod powstaje z pomocą agentów AI. Ustalam wymagania i uprawnienia, wynik przechodzi testy i osobny przegląd, a o wdrożeniu na produkcję decyduję ja. Znam wymagania normy ISO/IEC 42001 dla systemów zarządzania AI: w grudniu 2026 roku zdałem egzamin na audytora wewnętrznego.",
+        "Prowadzę wdrożenie od pierwszej rozmowy do codziennej opieki: ustalam zakres z klientem, łączę systemy i odpowiadam za to, żeby działały po uruchomieniu. Od ponad roku koordynuję też obsługę techniczną zawodów pływackich.",
+        "Sam na co dzień pracuję z agentami AI. Oni piszą kod, a ja ustalam wymagania, pilnuję testów i decyduję, co trafia do użytku. W grudniu 2026 roku zdałem egzamin na audytora wewnętrznego według ISO/IEC 42001, czyli normy o tym, jak firma powinna nadzorować swoje systemy AI.",
       ],
       steps: [
         { title: "Analiza procesu", text: "Rozmawiam z osobami, które wykonują tę pracę, i oglądam ich dokumenty. Ustalamy, co zabiera najwięcej czasu i co warto zautomatyzować." },
@@ -85,18 +85,18 @@ const content = {
   en: {
     hero: {
       title: "AI agents and automations that stay under your control.",
-      lead: "I connect the systems a company already uses and hand repetitive work over to AI: reading requests, copying data, preparing replies. The important decisions stay with people. Based in Łódź, Poland, working remotely.",
+      lead: "I connect AI to the programs a company already uses, such as email, the customer database or the order system. AI reads requests, checks data and prepares replies, while people make the important decisions. I work from Łódź, Poland and remotely.",
       photo,
       photoAlt: "Robert Świeboda — portrait on a dark background",
     },
     about: {
       photo: "",
       photoAlt: "",
-      title: "I start with the process, not the tool.",
+      title: "About me",
       paragraphs: [
         "I have worked commercially since 2025. I spent over a year building a call transcription and analysis system for a call center. Since July 2026 I have worked at a marketing agency and run my own projects. I study computer science at Lodz University of Technology.",
-        "I run projects from process analysis to maintenance: I agree the scope with the client, choose the tools, connect the systems and stay responsible for them after launch. For over a year I have also coordinated technical support at swimming competitions.",
-        "Code is written with the help of AI agents. I set the requirements and permissions, the result goes through tests and a separate review, and I decide what goes to production. I know the requirements of ISO/IEC 42001 for AI management systems: in December 2026 I passed the internal auditor exam.",
+        "I run a project from the first talk to everyday care: I agree the scope with the client, connect the systems and make sure they keep working after launch. For over a year I have also coordinated technical support at swimming competitions.",
+        "I work with AI agents every day myself. They write the code, while I set the requirements, look after the tests and decide what goes into use. In December 2026 I passed the internal auditor exam for ISO/IEC 42001, a standard on how a company should oversee its AI systems.",
       ],
       steps: [
         { title: "Process analysis", text: "I talk to the people who do the work and look at their documents. Together we find what takes the most time and what is worth automating." },

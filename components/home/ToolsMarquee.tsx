@@ -1,5 +1,4 @@
 import {
-  siAirtable,
   siDocker,
   siGrafana,
   siLinux,
@@ -12,6 +11,7 @@ import {
   siPython,
   siTwilio,
   siTypescript,
+  siWordpress,
   type SimpleIcon,
 } from "simple-icons";
 import type { Lang } from "@/content/i18n";
@@ -40,7 +40,7 @@ const TOOLS: { name: string | ((lang: Lang) => string); icon: Pick<SimpleIcon, "
   { name: "Prometheus", icon: siPrometheus },
   { name: "Twilio", icon: siTwilio },
   { name: "Meta", icon: siMeta },
-  { name: "Airtable", icon: siAirtable },
+  { name: "WordPress", icon: siWordpress },
 ];
 
 /** Narzędzia, z którymi pracuję — statyczny wiersz (bez przewijania, żeby nie udawał logotypów klientów). */

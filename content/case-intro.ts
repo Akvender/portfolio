@@ -21,7 +21,7 @@ export type CaseIntro = {
 
 const pl: Record<string, CaseIntro> = {
   "formularze-crm-powiadomienia": {
-    headline: "Pacjent zostawia numer. Zaraz potem dostaje SMS.",
+    headline: "Pacjent zostawia numer i od razu dostaje SMS",
     lead: "System dla kliniki dentystycznej, który sam przyjmuje zgłoszenia z reklam i ze strony. Zbudowałem go w około dwa miesiące i nadal utrzymuję.",
     brief: [
       "Zgłoszenia przychodzą z reklam i ze strony. Każde trzeba zapisać, przekazać zespołowi i szybko na nie odpowiedzieć.",
@@ -36,7 +36,7 @@ const pl: Record<string, CaseIntro> = {
     },
   },
   "agent-obslugi-klienta": {
-    headline: "Klient pyta. Agent sprawdza, zanim odpowie.",
+    headline: "Agent, który sprawdza dane, zanim odpowie klientowi",
     lead: "Asystent AI dla fikcyjnej wypożyczalni rowerów, zbudowany jako zadanie rekrutacyjne. Odpowiada na podstawie regulaminu i rezerwacji.",
     brief: [
       "Model językowy potrafi podać zmyśloną cenę albo zasadę tak samo pewnie jak prawdziwą.",
@@ -51,7 +51,7 @@ const pl: Record<string, CaseIntro> = {
     },
   },
   "mleczarnia-automatyzacja-zamowien": {
-    headline: "Karta zamówień, której nie trzeba przepisywać.",
+    headline: "Karta zamówień, której nie trzeba przepisywać",
     lead: "Lokalna mleczarnia przyjmuje zamówienia przez telefon i zapisuje je na kartkach. We dwóch budujemy system, który zastąpi to jednym cyfrowym obiegiem.",
     brief: [
       "Jedno zamówienie przechodzi przez sześć etapów, a te same dane są po drodze przepisywane kilka razy.",
@@ -65,7 +65,7 @@ const pl: Record<string, CaseIntro> = {
     },
   },
   "call-center-analiza-rozmow": {
-    headline: "Ponad 5000 rozmów zamienionych w tekst i wnioski.",
+    headline: "Ponad 5000 rozmów zamienionych w tekst i wnioski",
     lead: "Narzędzie dla call center firmy z branży odnawialnych źródeł energii. Zapisuje rozmowy jako tekst, a AI wyciąga z nich najważniejsze informacje.",
     brief: [
       "Przy tysiącach rozmów trudno ręcznie sprawdzić, o czym mówili klienci.",
@@ -82,7 +82,7 @@ const pl: Record<string, CaseIntro> = {
     },
   },
   "agenci-ai": {
-    headline: "Jeden agent pisze. Drugi sprawdza.",
+    headline: "Jeden agent pisze, a drugi sprawdza",
     lead: "Agenci AI czytają, porządkują i pilnują za mnie powtarzalnych rzeczy. Każdy ma jedno zadanie i tylko takie uprawnienia, jakich potrzebuje.",
     brief: [
       "AI pisze szybko, ale potrafi się pomylić i sama tego nie zauważyć.",
@@ -99,7 +99,7 @@ const pl: Record<string, CaseIntro> = {
     },
   },
   "generator-grafik-produktowych": {
-    headline: "400 grafik z danych produktu.",
+    headline: "400 grafik z danych produktu",
     lead: "Narzędzie dla sklepu internetowego z wąskiej, specjalistycznej branży. Tworzy grafiki do sklepu i reklam na podstawie informacji o produkcie.",
     brief: [
       "Sklep potrzebował dużej liczby grafik w jednym, spójnym stylu.",
@@ -116,7 +116,7 @@ const pl: Record<string, CaseIntro> = {
 
 const en: Record<string, CaseIntro> = {
   "formularze-crm-powiadomienia": {
-    headline: "A patient leaves a number. A text arrives right after.",
+    headline: "A patient leaves a number and gets a text right away",
     lead: "A system for a dental clinic that takes in leads from ads and the website on its own. I built it in about two months and still maintain it.",
     brief: [
       "Leads come from ads and the website. Each one has to be saved, passed to the team and answered quickly.",
@@ -131,7 +131,7 @@ const en: Record<string, CaseIntro> = {
     },
   },
   "agent-obslugi-klienta": {
-    headline: "The customer asks. The agent checks before it answers.",
+    headline: "An agent that checks the data before it answers",
     lead: "An AI assistant for a fictional bike rental shop, built as a recruitment task. It answers from the shop's policies and bookings.",
     brief: [
       "A language model can state a made-up price or rule just as confidently as a real one.",
@@ -146,7 +146,7 @@ const en: Record<string, CaseIntro> = {
     },
   },
   "mleczarnia-automatyzacja-zamowien": {
-    headline: "An order card nobody has to copy out.",
+    headline: "An order card nobody has to copy out",
     lead: "A local dairy takes orders by phone and writes them on paper. Two of us are building a system that replaces this with one digital flow.",
     brief: [
       "One order goes through six stages, and the same data is copied out several times on the way.",
@@ -160,7 +160,7 @@ const en: Record<string, CaseIntro> = {
     },
   },
   "call-center-analiza-rozmow": {
-    headline: "Over 5,000 calls turned into text and insights.",
+    headline: "Over 5,000 calls turned into text and insights",
     lead: "A tool for a renewable-energy company's call center. It turns calls into text, and AI picks out the most important information.",
     brief: [
       "With thousands of calls, it is hard to check by hand what customers talked about.",
@@ -177,7 +177,7 @@ const en: Record<string, CaseIntro> = {
     },
   },
   "agenci-ai": {
-    headline: "One agent writes. Another one checks.",
+    headline: "One agent writes and another one checks",
     lead: "AI agents read, organize and watch over repetitive things for me. Each has one job and only the permissions it needs.",
     brief: [
       "AI writes fast, but it can be wrong and not notice.",
@@ -194,7 +194,7 @@ const en: Record<string, CaseIntro> = {
     },
   },
   "generator-grafik-produktowych": {
-    headline: "400 images made from product data.",
+    headline: "400 images made from product data",
     lead: "A tool for an online store in a narrow, specialized niche. It creates store and ad images from product information.",
     brief: [
       "The store needed a large number of images in one consistent style.",

@@ -4,7 +4,7 @@ import type { Lang } from "./i18n";
 const pl = {
   featured: {
     title: "Wybrane realizacje",
-    lead: "Trzy projekty, od których warto zacząć. Pozostałe opisuję niżej, razem z umiejętnościami, których w nich użyłem.",
+    lead: "Pierwszy projekt działa w klinice, drugi ma publiczny kod i wyniki testów, a trzeci jeszcze budujemy.",
     open: "Zobacz projekt",
     all: (n: number) => `Wszystkie projekty (${n})`,
   },
@@ -24,7 +24,7 @@ export type UIExtra = typeof pl;
 const en: UIExtra = {
   featured: {
     title: "Selected work",
-    lead: "Three projects worth starting with. The full list is below, together with the skills I used in them.",
+    lead: "The first project runs at a clinic, the second has public code and test results, and we are still building the third.",
     open: "View project",
     all: (n: number) => `All projects (${n})`,
   },

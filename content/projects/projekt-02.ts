@@ -10,6 +10,7 @@ export const projekt02: Project = {
   tags: ["E-commerce", "AI generatywne"],
   skills: ["imagegen", "llm", "python", "api", "docker"],
   featured: false,
+  unlisted: true,
   meta: { client: "Sklep internetowy", role: "", period: "", status: "Zakończony, narzędzie nie jest już używane", stack: "Python · API modeli obrazów" },
   metrics: [{ value: 400, label: "grafik produktowych" }],
   architecture: {

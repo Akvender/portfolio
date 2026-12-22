@@ -1,16 +1,18 @@
 import Link from "next/link";
 import { StatusBadge } from "@/components/case/Status";
+import { CardScene } from "@/components/case/CardScene";
+import type { Scene } from "@/content/case-intro";
 import { Arrow } from "@/components/site/Arrow";
 import { RevealGroup, RevealItem, Reveal } from "@/components/site/Reveal";
 import { type Lang, localePath } from "@/content/i18n";
 import { uiExtra } from "@/content/ui-extra";
 import { container, h2 } from "@/lib/ui";
 
-export type FeaturedProject = { slug: string; title: string; description: string; status: string };
+export type FeaturedProject = { slug: string; title: string; description: string; status: string; scene?: Scene };
 
 /**
  * Wybrane realizacje: krótki pas trzech projektów (pole `featured`) ze statusem, tuż pod hero.
- * Pełna lista sześciu zostaje w mapie umiejętności poniżej.
+ * Pełna lista zostaje w mapie umiejętności poniżej.
  */
 export function Featured({ projects, total, lang }: { projects: FeaturedProject[]; total: number; lang: Lang }) {
   const t = uiExtra[lang];
@@ -34,7 +36,9 @@ export function Featured({ projects, total, lang }: { projects: FeaturedProject[
 
         <RevealGroup as="ul" className="grid gap-4 md:grid-cols-3">
           {projects.map((p) => (
-            <RevealItem as="li" key={p.slug} className="group relative flex min-w-0 flex-col gap-4 rounded-xs border border-border bg-white p-6 transition-colors duration-200 hover:border-ink focus-within:border-ink">
+            <RevealItem as="li" key={p.slug} className="group relative flex min-w-0 flex-col overflow-hidden rounded-xs border border-border bg-white transition-colors duration-200 hover:border-ink focus-within:border-ink">
+              {p.scene && <CardScene scene={p.scene} />}
+              <div className="flex flex-1 flex-col gap-4 p-6">
               <StatusBadge status={p.status} label={t.status} />
               <h3 className="font-display text-[22px] font-bold leading-[1.15] tracking-[-0.012em] text-balance [overflow-wrap:anywhere]">
                 {/* Link na tytule, klikalna cała karta przez ::after. */}
@@ -51,6 +55,7 @@ export function Featured({ projects, total, lang }: { projects: FeaturedProject[
                 {t.featured.open}
                 <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
               </span>
+              </div>
             </RevealItem>
           ))}
         </RevealGroup>

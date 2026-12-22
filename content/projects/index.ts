@@ -20,9 +20,13 @@ function localize({ en, ...p }: Project, lang: Lang): LocalizedProject {
   return { ...p, ...en, meta: { ...p.meta, ...en.meta }, sections: en.sections ?? p.sections, translated: !!en.sections };
 }
 
-export const getProjects = (lang: Lang) => projects.map((p) => localize(p, lang));
+/** Projekty na listach (bez `unlisted`). */
+export const getProjects = (lang: Lang) => projects.filter((p) => !p.unlisted).map((p) => localize(p, lang));
 
-export const getProject = (lang: Lang, slug: string) => getProjects(lang).find((p) => p.slug === slug);
+export function getProject(lang: Lang, slug: string) {
+  const project = projects.find((p) => p.slug === slug);
+  return project && localize(project, lang);
+}
 
 /** Następny projekt cyklicznie. */
 export function getNextProject(lang: Lang, slug: string) {

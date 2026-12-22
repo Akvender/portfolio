@@ -8,7 +8,7 @@ export const projekt05: Project = {
   description: "Narzędzie call-center: rozmowy są transkrybowane, a modele językowe analizują ich treść. Skala: ponad 5000 rozmów w ciągu 3 miesięcy.",
   year: "",
   tags: ["Call-center", "AI"],
-  skills: ["speech", "llm", "agents", "twilio", "crm", "n8n", "make", "postgres", "docker", "vps", "linux", "monitoring", "api"],
+  skills: ["speech", "llm", "agents", "sms", "crm", "n8n", "make", "postgres", "docker", "linux", "monitoring", "api"],
   featured: false,
   meta: { client: "Firma z branży OZE", role: "Analiza rozmów przez model językowy, integracja z Twilio, serwer i wdrożenie", period: "", status: "Zakończony (projekt okresowy)", stack: "Twilio · n8n · PostgreSQL · Docker" },
   metrics: [{ value: 5000, suffix: "+", label: "wszystkich rozmów w ciągu 3 miesięcy" }],
