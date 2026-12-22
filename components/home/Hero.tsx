@@ -9,7 +9,7 @@ import { asset, container } from "@/lib/ui";
 
 /**
  * Hero = wizytówka na granacie: po lewej co robię i dwie akcje, po prawej karta-identyfikator
- * (portret + imię, rola, status, e-mail). Mieści się na pierwszym ekranie 1440×900.
+ * (portret + imię, rola, e-mail). Mieści się na pierwszym ekranie 1440×900.
  * Jedyny pomarańczowy przycisk na ekranie to główna akcja (prowadzi do wybranych realizacji).
  * Wejście w czystym CSS (klasy .intro-*), bez czekania na hydrację (LCP).
  */
@@ -80,13 +80,6 @@ export function Hero({ lang }: { lang: Lang }) {
                 <p className="font-display text-[24px] font-extrabold leading-tight tracking-[-0.02em]">{site.name}</p>
                 <p className="mt-1 text-[15px] text-text-muted-on-dark">{t.role}</p>
               </div>
-              <p className="flex items-center gap-2.5 text-[15px] font-semibold">
-                <span aria-hidden="true" className="relative flex size-2.5">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-60 [animation-iteration-count:3] motion-reduce:hidden" />
-                  <span className="relative size-2.5 rounded-full bg-accent" />
-                </span>
-                {hero.status}
-              </p>
               <a
                 href={`mailto:${site.email}`}
                 className="-mb-2 inline-flex min-h-[44px] items-center border-t border-border-on-dark pt-2 text-[15px] text-text-muted-on-dark transition-colors hover:text-accent"
