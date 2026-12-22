@@ -3,7 +3,7 @@ import type { Project } from "./types";
 /** Call-center z transkrypcją i analizą rozmów (OZE). Projekt okresowy pod konkretną ofertę; licznik obejmuje wszystkie rozmowy. */
 export const projekt05: Project = {
   slug: "call-center-analiza-rozmow",
-  number: "02",
+  number: "03",
   title: "Transkrypcja i analiza rozmów dla firmy z branży OZE",
   description: "Narzędzie call-center: rozmowy są transkrybowane, a modele językowe analizują ich treść. Skala: ponad 5000 rozmów w ciągu 3 miesięcy.",
   lead: "Call-center dla firmy z branży OZE, uruchomione na czas konkretnej, okresowej oferty. Rozmowy są transkrybowane, model językowy analizuje ich treść, a wyniki trafiają do bazy PostgreSQL.",
