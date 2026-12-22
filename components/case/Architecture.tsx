@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Reveal } from "@/components/site/Reveal";
 import type { Architecture as ArchitectureData } from "@/content/projects/types";
 import { container, h2, sectionY } from "@/lib/ui";
@@ -7,7 +7,7 @@ import { container, h2, sectionY } from "@/lib/ui";
  * Schemat architektury projektu: kolumny od wejścia do wyniku, w każdej prawdziwe elementy systemu,
  * a pod spodem pas infrastruktury. Na desktopie poziomo ze strzałkami, na telefonie pionowo.
  */
-export function Architecture({ data, title, infraLabel }: { data: ArchitectureData; title: string; infraLabel: string }) {
+export function Architecture({ data, title, infraLabel, children }: { data: ArchitectureData; title: string; infraLabel: string; children?: ReactNode }) {
   return (
     <section className={`bg-paper ${sectionY}`}>
       <div className={`${container} flex flex-col gap-10`}>
@@ -47,6 +47,7 @@ export function Architecture({ data, title, infraLabel }: { data: ArchitectureDa
             )}
           </figure>
         </Reveal>
+        {children}
       </div>
     </section>
   );

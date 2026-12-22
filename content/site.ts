@@ -23,8 +23,8 @@ const certIso = { src: "/images/cert-iso42001.webp", width: 1600, height: 2263, 
 const content = {
   pl: {
     hero: {
-      title: "Od rozpisanego procesu do działającego systemu.",
-      lead: "Zgłoszenia z reklam, które same trafiają do CRM-u. Analiza ponad 5000 rozmów w call center. Cyfrowa karta zamówień dla mleczarni, dzięki której dokumenty nie będą przepisywane ręcznie. Najpierw sprawdzam, jak wygląda praca, potem buduję rozwiązanie i zostaję przy nim po wdrożeniu. Łódź lub zdalnie.",
+      title: "Agenci AI i automatyzacje, nad którymi masz kontrolę.",
+      lead: "Łączę systemy, z których firma już korzysta, i oddaję AI powtarzalną pracę: czytanie zgłoszeń, przepisywanie danych, przygotowanie odpowiedzi. Ważne decyzje zostają po stronie ludzi. Pracuję z Łodzi i zdalnie.",
       photo,
       photoAlt: "Robert Świeboda — portret na ciemnym tle",
     },
@@ -32,17 +32,17 @@ const content = {
       /** Zdjęcie przy pracy; pusty = sekcja w jednej kolumnie. */
       photo: "",
       photoAlt: "",
-      title: "Student informatyki, wdrożenia od 2025 roku.",
+      title: "Zaczynam od procesu, nie od narzędzia.",
       paragraphs: [
-        "Pierwsze automatyzacje składałem w 2022 roku na kursie Zero2Junior, jeszcze w Integromacie (dziś Make). Komercyjnie pracuję od 2025 roku: najpierw ponad rok w call center, gdzie budowałem transkrypcję i analizę rozmów, od lipca 2026 roku w agencji marketingowej, a obok mam własne zlecenia. Równolegle studiuję informatykę na Politechnice Łódzkiej.",
-        "Najwięcej nauczył mnie jeden błąd. W systemie dla klinik dentystycznych, który utrzymuję, SMS-y follow-up przez trzy miesiące nie wychodziły i nikt tego nie widział. Dziś przy każdym wdrożeniu od razu planuję, jak sprawdzę, że system naprawdę robi swoje.",
-        "Z agentami AI pracuję codziennie, ale na krótkiej smyczy: kolejne instancje systemu dla klinik odtwarzają na stagingu, a produkcję uruchamiam sam. Kod pisany z Claude Code traktuję jak własny: każda zmiana przechodzi przez pull request i osobny przegląd. Serwery stawiam na Linuksie i w Dockerze, a bezpieczeństwa uczę się na TryHackMe, bo wszystko, co wdrażam, jest dostępne z internetu.",
+        "Komercyjnie pracuję od 2025 roku. Przez ponad rok budowałem system transkrypcji i analizy rozmów dla call center, a od lipca 2026 roku pracuję w agencji marketingowej i prowadzę własne projekty. Studiuję informatykę na Politechnice Łódzkiej.",
+        "Prowadzę wdrożenia od analizy procesu po utrzymanie: ustalam zakres z klientem, dobieram narzędzia, łączę systemy i odpowiadam za ich działanie po uruchomieniu. Od ponad roku koordynuję też obsługę techniczną zawodów pływackich.",
+        "Kod powstaje z pomocą agentów AI. Ustalam wymagania i uprawnienia, wynik przechodzi testy i osobny przegląd, a o wdrożeniu na produkcję decyduję ja. Znam wymagania normy ISO/IEC 42001 dla systemów zarządzania AI: w grudniu 2026 roku zdałem egzamin na audytora wewnętrznego.",
       ],
       steps: [
-        { title: "Analiza procesu", text: "Zaczynam od prawdziwych dokumentów. W mleczarni pierwszym krokiem była analiza 41 dokumentów WZ." },
-        { title: "Prototyp", text: "Pierwsza wersja ma szybko sprawdzić pomysł. W call center powstała na Make i Twilio, wersja docelowa już na n8n i PostgreSQL." },
-        { title: "Wdrożenie", text: "Własny VPS i Docker. Workflow ponawia nieudane kroki, a deduplikacja pilnuje, żeby to samo zgłoszenie nie trafiło do CRM-u dwa razy." },
-        { title: "Utrzymanie", text: "Prometheus, Grafana i alerty o błędach. System dla klinik dentystycznych utrzymuję od startu." },
+        { title: "Analiza procesu", text: "Rozmawiam z osobami, które wykonują tę pracę, i oglądam ich dokumenty. Ustalamy, co zabiera najwięcej czasu i co warto zautomatyzować." },
+        { title: "Prototyp", text: "Powstaje prosta wersja, którą można wypróbować na przykładowych danych. Widać, czy pomysł się sprawdza, zanim ruszy pełna budowa." },
+        { title: "Wdrożenie", text: "Łączę rozwiązanie z programami, których firma już używa. Sprawdzam je na testach i dopiero potem uruchamiam w codziennej pracy." },
+        { title: "Utrzymanie", text: "Pilnuję, żeby system działał. Gdy coś się zepsuje, dostaję powiadomienie i mogę szybko zareagować." },
       ],
     },
     proofs: [
@@ -84,25 +84,25 @@ const content = {
   },
   en: {
     hero: {
-      title: "From a mapped-out process to a working system.",
-      lead: "Leads from ads that land in the CRM on their own. Analysis of over 5,000 call-center calls. A digital order card for a dairy, so documents will no longer be retyped by hand. First I look at how the work is done today, then I build the solution and stay with it after launch. Based in Łódź, Poland, open to remote work.",
+      title: "AI agents and automations that stay under your control.",
+      lead: "I connect the systems a company already uses and hand repetitive work over to AI: reading requests, copying data, preparing replies. The important decisions stay with people. Based in Łódź, Poland, working remotely.",
       photo,
       photoAlt: "Robert Świeboda — portrait on a dark background",
     },
     about: {
       photo: "",
       photoAlt: "",
-      title: "Computer science student, shipping since 2025.",
+      title: "I start with the process, not the tool.",
       paragraphs: [
-        "I put together my first automations in 2022 on the Zero2Junior course, still in Integromat (now Make). I've worked commercially since 2025: first for over a year at a call center, where I built call transcription and analysis, since July 2026 at a marketing agency, plus my own freelance projects. I'm also studying computer science at Lodz University of Technology.",
-        "One bug taught me the most. In the dental-clinic system I maintain, follow-up texts didn't go out for three months and nobody noticed. Now, on every deployment, I plan from the start how I'll check that the system actually does its job.",
-        "I work with AI agents every day, but on a short leash: they recreate new instances of the clinic system on staging, and I launch production myself. I treat code written with Claude Code as my own: every change goes through a pull request and a separate review. I run servers on Linux and Docker, and I'm learning security on TryHackMe, because everything I deploy is reachable from the internet.",
+        "I have worked commercially since 2025. I spent over a year building a call transcription and analysis system for a call center. Since July 2026 I have worked at a marketing agency and run my own projects. I study computer science at Lodz University of Technology.",
+        "I run projects from process analysis to maintenance: I agree the scope with the client, choose the tools, connect the systems and stay responsible for them after launch. For over a year I have also coordinated technical support at swimming competitions.",
+        "Code is written with the help of AI agents. I set the requirements and permissions, the result goes through tests and a separate review, and I decide what goes to production. I know the requirements of ISO/IEC 42001 for AI management systems: in December 2026 I passed the internal auditor exam.",
       ],
       steps: [
-        { title: "Process analysis", text: "I start with real documents. At the dairy, the first step was analyzing 41 delivery notes." },
-        { title: "Prototype", text: "The first version is there to test the idea quickly. At the call center it ran on Make and Twilio; the final version moved to n8n and PostgreSQL." },
-        { title: "Deployment", text: "My own VPS and Docker. The workflow retries failed steps, and deduplication keeps the same lead from landing in the CRM twice." },
-        { title: "Maintenance", text: "Prometheus, Grafana and error alerts. I've maintained the dental-clinic system since launch." },
+        { title: "Process analysis", text: "I talk to the people who do the work and look at their documents. Together we find what takes the most time and what is worth automating." },
+        { title: "Prototype", text: "I build a simple version you can try on sample data. It shows whether the idea works before the full build starts." },
+        { title: "Launch", text: "I connect the solution to the programs the company already uses. It goes through testing first and only then into daily work." },
+        { title: "Maintenance", text: "I keep an eye on the system. When something breaks, I get a notification and can react quickly." },
       ],
     },
     proofs: [

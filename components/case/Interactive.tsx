@@ -1,25 +1,7 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion } from "motion/react";
 import { EASE_OUT, STAGGER } from "@/lib/motion";
-import { asset } from "@/lib/ui";
-
-/** Okładka CaseHero z delikatnym parallaxem (max 8%), tylko desktop i bez reduced motion. */
-export function ParallaxCover({ src, alt }: { src: string; alt: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["-4%", "4%"]);
-  return (
-    <div ref={ref} className="intro-clip overflow-hidden rounded-xs" style={{ "--d": "350ms" } as React.CSSProperties}>
-      <motion.div style={reduce ? undefined : { y }} className="lg:scale-[1.08] max-lg:!transform-none">
-        <Image src={asset(src)} alt={alt} width={1600} height={1000} priority sizes="(min-width: 1280px) 1248px, 100vw" className="aspect-[16/9] w-full object-cover" />
-      </motion.div>
-    </div>
-  );
-}
 
 /** Makieta karty zamówień: wiersze pojawiają się kolejno, „—” podświetla się bursztynem. */
 export function OrderTable({ columns, rows, dashLabel, label }: { columns: string[]; rows: string[][]; dashLabel: string; label?: string }) {

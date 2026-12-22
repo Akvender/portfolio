@@ -18,9 +18,9 @@ const pl = {
   htmlLang: "pl",
   ogLocale: "pl_PL",
   meta: {
-    title: "Automatyzacje n8n i integracje z AI · Łódź / zdalnie",
+    title: "Agenci AI i automatyzacje dla firm",
     description:
-      "Robert Świeboda: wdrożenia n8n, integracje systemów (CRM, ERP, API) i narzędzia z AI dla firm. Łódź i zdalnie. Projekty, umiejętności i kontakt.",
+      "Robert Świeboda łączy systemy, z których firma już korzysta, i oddaje AI powtarzalną pracę. Ważne decyzje zostają po stronie ludzi. Łódź i zdalnie.",
   },
   skipToContent: "Przejdź do treści",
   nav: {
@@ -102,7 +102,8 @@ const pl = {
     orderCard: "Karta zamówień dla jednej trasy",
     sampleData: "Dane przykładowe",
     modules: "Moduły systemu",
-    architecture: "Jak to jest zbudowane",
+    architecture: "Od strony technicznej",
+    brief: ["Problem", "Rozwiązanie", "Efekt"],
     infra: "Infrastruktura",
     flowCaption: "Jak to działa",
     flowStart: "Start",
@@ -120,9 +121,9 @@ const en: UI = {
   htmlLang: "en",
   ogLocale: "en_US",
   meta: {
-    title: "n8n automation and AI integrations · Łódź, Poland / remote",
+    title: "AI agents and automations for companies",
     description:
-      "Robert Świeboda: n8n implementations, system integrations (CRM, ERP, APIs) and AI-powered tools for businesses. Łódź, Poland and remote. Projects, skills and contact.",
+      "Robert Świeboda connects the systems a company already uses and hands repetitive work over to AI. The important decisions stay with people. Łódź, Poland and remote.",
   },
   skipToContent: "Skip to content",
   nav: {
@@ -204,7 +205,8 @@ const en: UI = {
     orderCard: "Order card for one delivery route",
     sampleData: "Sample data",
     modules: "System modules",
-    architecture: "How it's built",
+    architecture: "The technical side",
+    brief: ["Problem", "Solution", "Result"],
     infra: "Infrastructure",
     flowCaption: "How it works",
     flowStart: "Start",

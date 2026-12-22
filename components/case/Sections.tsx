@@ -5,71 +5,90 @@ import { type Lang, localePath, ui, type UI } from "@/content/i18n";
 import type {
   ApproachSection, CaseSection, ImpactSection, ProblemSection, ResultsSection, RoadmapSection, SolutionSection,
 } from "@/content/projects/types";
+import type { CaseIntro } from "@/content/case-intro";
 import { Arrow } from "@/components/site/Arrow";
 import { Icon } from "@/components/site/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { ScrollLine } from "@/components/site/ScrollLine";
 import { SectionHeader, Tags } from "@/components/home/Sections";
-import { OrderTable, ParallaxCover } from "./Interactive";
-import { FlowCover } from "./FlowCover";
+import { OrderTable } from "./Interactive";
+import { Scene } from "./Scene";
 import { StatusBadge } from "./Status";
-import { asset, container, h1, sectionLabel, sectionY } from "@/lib/ui";
+import { asset, container, sectionY } from "@/lib/ui";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
-/** `showFlow` = false, gdy pod hero jest schemat architektury (bez dwóch podobnych diagramów). */
-export function CaseHero({ project, lang, showFlow = true }: { project: Project; lang: Lang; showFlow?: boolean }) {
+/** Góra podstrony: korzyść jednym zdaniem, krótki opis i scena, która pokazuje działanie. Technologia jest na końcu strony. */
+export function CaseHero({ project, intro, lang }: { project: Project; intro: CaseIntro; lang: Lang }) {
   const t = ui[lang].case;
-  // Status jest wyżej jako etykieta, więc w tabeli metadanych go nie powtarzamy.
+  return (
+    <section className="bg-ink pt-[72px] text-text-on-dark">
+      <div className={`${container} py-10 lg:py-16`}>
+        <Link href={localePath(lang, "/#umiejetnosci")} className="intro-up inline-flex min-h-[44px] w-fit items-center gap-2 text-[15px] font-semibold text-text-muted-on-dark hover:text-text-on-dark" style={d(0)}>
+          <span aria-hidden="true">←</span> {t.back}
+        </Link>
+        <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+          <div>
+            <p
+              className="intro-up text-[16px] font-semibold text-text-muted-on-dark"
+              style={{ ...d(80), viewTransitionName: `project-${project.slug}` } as React.CSSProperties}
+            >
+              {project.title}
+            </p>
+            <h1 className="intro-up mt-4 text-balance font-display text-[clamp(36px,4.6vw,60px)] font-extrabold leading-[1.05] tracking-[-0.025em]" style={d(120)}>
+              {intro.headline}
+            </h1>
+            <p className="intro-up mt-6 max-w-[52ch] text-[18px] leading-[160%] text-text-muted-on-dark" style={d(220)}>{intro.lead}</p>
+            <p className="intro-up mt-7" style={d(300)}>
+              <StatusBadge status={project.meta.status} label={t.status} dark />
+            </p>
+          </div>
+          <Scene scene={intro.scene} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Problem, rozwiązanie, efekt: całość do przeczytania w kilkanaście sekund. */
+export function CaseBrief({ intro, lang }: { intro: CaseIntro; lang: Lang }) {
+  return (
+    <section className="bg-paper py-12 md:py-16 lg:py-20">
+      <RevealGroup as="ul" className={`${container} grid gap-10 md:grid-cols-3 md:gap-12`}>
+        {intro.brief.map((text, i) => (
+          <RevealItem as="li" key={text} className={`border-t-2 pt-5 ${i === 2 ? "border-accent" : "border-ink"}`}>
+            <h2 className="font-display text-[24px] font-bold leading-[1.15]">{ui[lang].case.brief[i]}</h2>
+            <p className="mt-3 text-[17px] leading-[160%] text-text-muted">{text}</p>
+          </RevealItem>
+        ))}
+      </RevealGroup>
+    </section>
+  );
+}
+
+/** Dane techniczne projektu pod schematem architektury, dla osób, które chcą wejść głębiej. */
+export function CaseMetaList({ project, lang }: { project: Project; lang: Lang }) {
+  const t = ui[lang].case;
   const meta = [
     [t.client, project.meta.client], [t.role, project.meta.role], [t.period, project.meta.period], [t.stack, project.meta.stack],
   ].filter(([, v]) => v);
   return (
-    <section className="bg-ink pt-[72px] text-text-on-dark">
-      <div className={`${container} flex flex-col gap-10 py-12 lg:py-20`}>
-        <Link href={localePath(lang, "/#umiejetnosci")} className="intro-up inline-flex min-h-[44px] w-fit items-center gap-2 text-[15px] font-semibold text-text-muted-on-dark hover:text-text-on-dark" style={d(0)}>
-          <span aria-hidden="true">←</span> {t.back}
-        </Link>
-        <div>
-          {project.meta.status && (
-            <p className="intro-up mb-5" style={d(80)}>
-              <StatusBadge status={project.meta.status} label={t.status} dark />
-            </p>
-          )}
-          <h1
-            className={`${h1} intro-up max-w-[22ch] text-balance [overflow-wrap:anywhere]`}
-            style={{ ...d(120), viewTransitionName: `project-${project.slug}` } as React.CSSProperties}
-          >
-            {project.title}
-          </h1>
-          <p className="intro-up mt-5 max-w-[62ch] text-[18px] leading-[160%] text-text-muted-on-dark" style={d(220)}>{project.lead}</p>
-          {!project.translated && t.notTranslated && (
-            <p className="intro-up mt-5 inline-flex max-w-[62ch] items-start gap-2 rounded-xs border border-border-on-dark px-4 py-3 text-[14px] leading-[150%] text-text-muted-on-dark" style={d(260)}>
-              <span aria-hidden="true" className="mt-1.5 size-2 shrink-0 bg-accent" />
-              {t.notTranslated}
-            </p>
-          )}
+    <dl className="grid gap-x-12 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
+      {meta.map(([k, v]) => (
+        <div key={k}>
+          <dt className="text-[14px] text-text-muted">{k}</dt>
+          <dd className="mt-1 text-[15px] font-semibold leading-[145%]">{v}</dd>
         </div>
-        {meta.length > 0 && (
-        <dl className="intro-up grid grid-cols-2 overflow-hidden rounded-xs border border-border-on-dark md:grid-cols-none md:auto-cols-fr md:grid-flow-col" style={d(300)}>
-          {meta.map(([k, v], i) => (
-            <div key={k} className={`min-w-0 border-border-on-dark px-5 py-4 md:px-6 ${i % 2 ? "border-l" : ""} ${i >= 2 ? "border-t md:border-t-0" : ""} md:border-l md:first:border-l-0 ${i === meta.length - 1 && i % 2 === 0 ? "col-span-2 md:col-span-1" : ""}`}>
-              <dt className="text-[14px] font-medium text-text-muted-on-dark">{k}</dt>
-              <dd className="mt-1.5 text-[15px] font-semibold leading-[140%]">{v}</dd>
-            </div>
-          ))}
-        </dl>
-        )}
-        {project.cover ? (
-          <ParallaxCover src={project.cover} alt={project.coverAlt ?? project.title} />
-        ) : showFlow && (
-          <div className="intro-clip" style={d(350)}>
-            <FlowCover id={`hero-${project.slug}`} flow={project.flow} icons={project.flowIcons} tags={project.tags} ends={[t.flowStart, t.flowEnd]} caption={t.flowCaption} label={`${t.flowCaption}: ${project.flow.join(" → ")}`} />
-          </div>
-        )}
-      </div>
-    </section>
+      ))}
+    </dl>
   );
+}
+
+/** Adres repozytorium w tekście zamienia na link. */
+function withRepoLink(text: string) {
+  const [before, path] = text.split(/github\.com\/(\S+)/);
+  if (!path) return text;
+  return <>{before}<a className="underline" href={`https://github.com/${path}`} target="_blank" rel="noopener noreferrer">github.com/{path}</a></>;
 }
 
 function Problem({ s }: { s: ProblemSection }) {
@@ -117,9 +136,9 @@ function Solution({ s, t }: { s: SolutionSection; t: UI["case"] }) {
           <Reveal><h3 className="font-display text-[24px] font-bold leading-[1.15]">{s.modulesTitle ?? t.modules}</h3></Reveal>
           <RevealGroup as="ul" className="mt-5 border-t border-ink">
             {s.modules.map((m, i) => (
-              <RevealItem as="li" key={i} className="grid gap-1 border-b border-border py-4 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8">
-                <span className="text-[16px] font-semibold">{m.title}</span>
-                <span className="text-[15px] leading-[150%] text-text-muted">{m.text}</span>
+              <RevealItem as="li" key={i} className="grid gap-1.5 border-b border-border py-5 md:grid-cols-[300px_minmax(0,1fr)] md:gap-8">
+                <span className="font-display text-[20px] font-bold leading-[125%]">{m.title}</span>
+                <span className="text-[17px] leading-[155%] text-text-muted">{m.text}</span>
               </RevealItem>
             ))}
           </RevealGroup>
@@ -130,33 +149,41 @@ function Solution({ s, t }: { s: SolutionSection; t: UI["case"] }) {
 }
 
 function Results({ s }: { s: ResultsSection }) {
+  const [only] = s.metrics;
+  const single = s.metrics.length === 1;
   return (
     <section className={`bg-ink text-text-on-dark ${sectionY}`}>
       <div className={`${container} flex flex-col gap-12`}>
-        <SectionHeader title={s.title} dark>{s.intro}</SectionHeader>
-        <RevealGroup as="ul" className="grid grid-cols-2 border-t border-border-on-dark md:grid-cols-[repeat(auto-fit,minmax(160px,1fr))]">
-          {s.metrics.map((m, i) => (
-            <RevealItem as="li" key={i} className="border-b border-border-on-dark py-5 pr-6 md:border-b-0 md:border-r md:pl-6 md:first:pl-0 md:last:border-r-0">
-              <span className="block font-display text-[clamp(32px,4vw,44px)] font-extrabold leading-[110%] tracking-[-0.02em] tabular-nums">{m.value.toLocaleString("pl-PL")}{m.suffix}</span>
-              <p className="mt-2 text-[14px] leading-[145%] text-text-muted-on-dark">{m.label}</p>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <div className={`grid gap-10 ${s.image ? "lg:grid-cols-2 lg:items-center" : ""}`}>
-          <RevealGroup className="flex flex-col gap-4">
-            {s.proofs.map((p, i) => (
-              <RevealItem key={i} className="flex gap-3 text-[16px] leading-[155%]">
-                <Icon name="check" className="mt-1 size-5 shrink-0" />
-                {p}
+        <SectionHeader title={s.title} dark>{!single && s.intro}</SectionHeader>
+        {single && (
+          <Reveal className="grid gap-6 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-end lg:gap-16">
+            <span className="font-display text-[clamp(88px,17vw,220px)] font-extrabold leading-[0.85] tracking-[-0.04em] text-accent">{only.value}{only.suffix}</span>
+            <div className="max-w-[46ch]">
+              <p className="text-[20px] font-semibold leading-[140%]">{only.label}</p>
+              {s.intro && <p className="mt-3 text-[16px] leading-[155%] text-text-muted-on-dark">{s.intro}</p>}
+            </div>
+          </Reveal>
+        )}
+        {s.metrics.length > 1 && (
+          <RevealGroup as="ul" className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
+            {s.metrics.map((m) => (
+              <RevealItem as="li" key={m.label}>
+                <span className="block font-display text-[clamp(44px,6vw,76px)] font-extrabold leading-none tracking-[-0.03em] tabular-nums">{m.value.toLocaleString("pl-PL")}{m.suffix}</span>
+                <p className="mt-3 text-[15px] leading-[145%] text-text-muted-on-dark">{m.label}</p>
               </RevealItem>
             ))}
           </RevealGroup>
-          {s.image && (
-            <Reveal>
-              <Image src={asset(s.image)} alt={s.imageAlt ?? ""} width={1400} height={900} sizes="(min-width: 1024px) 600px, 100vw" className="w-full rounded-xs" />
-            </Reveal>
-          )}
-        </div>
+        )}
+        {s.proofs.length > 0 && (
+          <RevealGroup as="ul" className="grid gap-x-12 gap-y-7 md:grid-cols-2">
+            {s.proofs.map((p) => (
+              <RevealItem as="li" key={p} className="flex gap-4 border-t border-border-on-dark pt-5 text-[17px] leading-[155%]">
+                <Icon name="check" className="mt-1 size-5 shrink-0 text-accent" />
+                <span className="min-w-0 [overflow-wrap:anywhere]">{withRepoLink(p)}</span>
+              </RevealItem>
+            ))}
+          </RevealGroup>
+        )}
       </div>
     </section>
   );
@@ -174,25 +201,23 @@ function Approach({ s }: { s: ApproachSection }) {
             {s.quoteAuthor && <figcaption className="mt-3 text-[16px] leading-[155%] text-text-muted">{s.quoteAuthor}</figcaption>}
           </figure>
         </Reveal>
-        <RevealGroup as="ul" className="border-t border-ink">
-          {s.cards.map((c, i) => (
-            <RevealItem as="li" key={i} className="grid gap-1 border-b border-border py-4 md:grid-cols-[240px_minmax(0,1fr)] md:gap-8">
-              <span className="text-[16px] font-semibold">{c.title}</span>
-              <span className="text-[15px] leading-[150%] text-text-muted">{c.text}</span>
-            </RevealItem>
-          ))}
-        </RevealGroup>
       </div>
     </section>
   );
 }
 
-function Impact({ s }: { s: ImpactSection }) {
+/** Kolejne krótkie bloki obok siebie tworzą jedną sekcję, zamiast kilku prawie pustych ekranów. */
+function Impacts({ items }: { items: ImpactSection[] }) {
   return (
     <section className={`bg-white ${sectionY}`}>
-      <div className={container}>
-        <SectionHeader title={s.title}>{s.text}</SectionHeader>
-      </div>
+      <RevealGroup className={`${container} flex flex-col gap-12 lg:gap-16`}>
+        {items.map((s) => (
+          <RevealItem key={s.title} className="grid gap-4 lg:grid-cols-2 lg:gap-16">
+            <h2 className="text-balance font-display text-[clamp(26px,3vw,38px)] font-extrabold leading-[1.1] tracking-[-0.02em]">{s.title}</h2>
+            <p className="max-w-[56ch] text-[18px] leading-[165%] text-text-muted">{s.text}</p>
+          </RevealItem>
+        ))}
+      </RevealGroup>
     </section>
   );
 }
@@ -202,7 +227,7 @@ function Roadmap({ s }: { s: RoadmapSection }) {
     <section className={`bg-white ${sectionY} border-t border-border`}>
       <div className={`${container} flex flex-col gap-12`}>
         <SectionHeader title={s.title} />
-        <RevealGroup as="ol" className="grid gap-4 md:grid-cols-3">
+        <RevealGroup as="ol" className={`grid gap-4 ${s.items.length % 3 ? "md:grid-cols-2" : "md:grid-cols-3"}`}>
           {s.items.map((it, i) => (
             <RevealItem as="li" key={i} className="rounded-xs border border-border bg-paper p-7">
               <span aria-hidden="true" className="font-display text-[40px] font-extrabold leading-none tracking-[-0.025em]">{i + 1}</span>
@@ -224,7 +249,13 @@ export function CaseSections({ sections, lang }: { sections: CaseSection[]; lang
       case "solution": return <Solution key={i} s={s} t={t} />;
       case "results": return <Results key={i} s={s} />;
       case "approach": return <Approach key={i} s={s} />;
-      case "impact": return <Impact key={i} s={s} />;
+      case "impact": {
+        const prev = sections[i - 1];
+        if (prev?.type === "impact") return null;
+        const end = sections.findIndex((x, j) => j > i && x.type !== "impact");
+        const group = sections.slice(i, end === -1 ? undefined : end).filter((x) => x.type === "impact");
+        return <Impacts key={i} items={group} />;
+      }
       case "roadmap": return <Roadmap key={i} s={s} />;
     }
   });

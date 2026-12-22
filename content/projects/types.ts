@@ -50,7 +50,6 @@ export type ApproachSection = {
   title: string;
   quote: string;
   quoteAuthor?: string;
-  cards: { title: string; text: string }[];
 };
 
 /** Blok opcjonalny — renderowany tylko, gdy projekt go ma. */
@@ -76,7 +75,6 @@ export type CaseSection =
   | RoadmapSection;
 
 import type { SkillId } from "../skills";
-import type { IconName } from "@/components/site/Icon";
 
 /** Schemat architektury: kolumny od wejścia do wyniku + pas infrastruktury. */
 export type Architecture = {
@@ -99,18 +97,13 @@ export type Project = {
   title: string;
   /** Krótki opis na kartę (1 zdanie). */
   description: string;
-  lead: string;
   year: string;
   tags: string[];
   /** Umiejętności użyte w projekcie — zasilają mapę umiejętności na stronie głównej. */
   skills: SkillId[];
-  /** Uproszczony przepływ (3–4 kroki) rysowany na liście projektów. */
-  flow: string[];
-  /** Ikona dla każdego kroku `flow` (ta sama kolejność) — rysowana na okładce-schemacie. */
-  flowIcons: IconName[];
   /** Wyróżniona realizacja: pokazywana szerzej na liście projektów. */
   featured: boolean;
-  /** Prawdziwa okładka (zrzut, zdjęcie) pod public/. Brak = okładka rysowana ze schematu `flow`. */
+  /** Prawdziwa okładka (zrzut, zdjęcie) pod public/. */
   cover?: string;
   coverAlt?: string;
   meta: CaseMeta;
@@ -126,7 +119,7 @@ export type Project = {
 };
 
 /** Pola projektu, które tłumaczymy. Bez `sections` szczegóły case study zostają po polsku. */
-export type ProjectText = Pick<Project, "title" | "description" | "lead" | "tags" | "flow" | "coverAlt"> & {
+export type ProjectText = Pick<Project, "title" | "description" | "tags" | "coverAlt"> & {
   meta?: Partial<CaseMeta>;
   sections?: CaseSection[];
   architecture?: Architecture;
