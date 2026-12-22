@@ -25,7 +25,6 @@ const content = {
     hero: {
       title: "Od rozpisanego procesu do działającego systemu.",
       lead: "Zgłoszenia z reklam, które same trafiają do CRM-u. Analiza ponad 5000 rozmów w call center. Cyfrowa karta zamówień dla mleczarni, dzięki której dokumenty nie będą przepisywane ręcznie. Najpierw sprawdzam, jak wygląda praca, potem buduję rozwiązanie i zostaję przy nim po wdrożeniu. Łódź lub zdalnie.",
-      status: "Otwarty na pracę (UoP, UZ, B2B) i zlecenia",
       photo,
       photoAlt: "Robert Świeboda — portret na ciemnym tle",
     },
@@ -87,7 +86,6 @@ const content = {
     hero: {
       title: "From a mapped-out process to a working system.",
       lead: "Leads from ads that land in the CRM on their own. Analysis of over 5,000 call-center calls. A digital order card for a dairy, so documents will no longer be retyped by hand. First I look at how the work is done today, then I build the solution and stay with it after launch. Based in Łódź, Poland, open to remote work.",
-      status: "Open to work (employment, contract, B2B) and freelance projects",
       photo,
       photoAlt: "Robert Świeboda — portrait on a dark background",
     },
