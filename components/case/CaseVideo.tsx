@@ -3,13 +3,12 @@ import type { CaseVideo as CaseVideoData } from "@/content/projects/types";
 import { asset, container, h2 } from "@/lib/ui";
 
 /**
- * Film „jak to działa” na podstronie projektu, pod schematem architektury.
- * Schemat pokazuje, z czego system jest zbudowany, a film, jak przez niego płynie zgłoszenie.
+ * Film „jak to działa” na podstronie projektu, pod skrótem.
  * Bez autoodtwarzania: film ma muzykę, więc startuje dopiero po kliknięciu.
  */
 export function CaseVideo({ data, title }: { data: CaseVideoData; title: string }) {
   return (
-    // Sekcja stoi tuż pod schematem architektury (też bg-paper), więc górny odstęp daje już on.
+    // Sekcja stoi tuż pod skrótem (też bg-paper), więc górny odstęp daje już on.
     <section className="bg-paper pb-12 md:pb-16 lg:pb-24">
       <div className={`${container} flex flex-col gap-10`}>
         <Reveal>

@@ -1,14 +1,15 @@
 import { notFound } from "next/navigation";
-import { AutomationDemo } from "@/components/home/AutomationDemo";
+import { ApprovalDemo } from "@/components/home/ApprovalDemo";
 import { Featured } from "@/components/home/Featured";
 import { Hero } from "@/components/home/Hero";
 import { About } from "@/components/home/Sections";
 import { SkillMap } from "@/components/home/SkillMap";
 import { Architecture } from "@/components/case/Architecture";
 import { CaseVideo } from "@/components/case/CaseVideo";
-import { CaseHero, CaseSections, NextProject } from "@/components/case/Sections";
+import { CaseBrief, CaseHero, CaseMetaList, CaseSections, NextProject } from "@/components/case/Sections";
 import { Contact } from "@/components/site/Contact";
 import { pageMetadata } from "@/components/site/RootShell";
+import { getCaseIntro } from "@/content/case-intro";
 import { type Lang, ui } from "@/content/i18n";
 import { getNextProject, getProject, getProjects, projectSlugs } from "@/content/projects";
 
@@ -22,10 +23,10 @@ export function HomeView({ lang }: { lang: Lang }) {
   return (
     <>
       <Hero lang={lang} />
+      <ApprovalDemo lang={lang} />
       <Featured lang={lang} projects={featured} total={all.length} />
-      <SkillMap lang={lang} projects={projects} />
-      <AutomationDemo lang={lang} />
       <About lang={lang} />
+      <SkillMap lang={lang} projects={projects} />
       <Contact lang={lang} />
     </>
   );
@@ -42,14 +43,19 @@ export function caseMetadata(lang: Lang, slug: string) {
 
 export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
   const project = getProject(lang, slug);
-  if (!project) notFound();
+  const intro = getCaseIntro(lang, slug);
+  if (!project || !intro) notFound();
   return (
     <>
-      {/* Gdy projekt ma schemat architektury, hero nie rysuje drugiego, podobnego schematu przepływu. */}
-      <CaseHero project={project} lang={lang} showFlow={!project.architecture} />
-      {project.architecture && <Architecture data={project.architecture} title={ui[lang].case.architecture} infraLabel={ui[lang].case.infra} />}
+      <CaseHero project={project} intro={intro} lang={lang} />
+      <CaseBrief intro={intro} lang={lang} />
       {project.video && <CaseVideo data={project.video} title={ui[lang].case.flowCaption} />}
       <CaseSections sections={project.sections} lang={lang} />
+      {project.architecture && (
+        <Architecture data={project.architecture} title={ui[lang].case.architecture} infraLabel={ui[lang].case.infra}>
+          <CaseMetaList project={project} lang={lang} />
+        </Architecture>
+      )}
       <NextProject project={getNextProject(lang, slug)} lang={lang} />
       <Contact lang={lang} compact />
     </>
