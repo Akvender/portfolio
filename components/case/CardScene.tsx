@@ -35,6 +35,20 @@ export function CardScene({ scene }: { scene: Scene }) {
       </>
     );
   }
+  else if (scene.kind === "transcript") {
+    body = (
+      <>
+        {scene.lines.slice(-1).map((l) => (
+          <p key={l.text} className={`${bubble} mr-8 rounded-bl-xs border border-border-on-dark bg-ink-soft`}>{l.text}</p>
+        ))}
+        <ul className="ml-8 flex flex-col gap-1.5 rounded-sm bg-paper px-3.5 py-3 text-[14px] font-semibold text-text-primary">
+          {scene.result.map((x) => (
+            <li key={x} className="flex items-center gap-2.5"><span className="size-2 shrink-0 bg-accent" />{x}</li>
+          ))}
+        </ul>
+      </>
+    );
+  }
   if (!body) return null;
   return <div aria-hidden="true" className="flex min-h-[204px] flex-col justify-center gap-3 bg-ink p-5 text-text-on-dark">{body}</div>;
 }

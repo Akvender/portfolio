@@ -8,7 +8,7 @@ export const projekt02: Project = {
   description: "Zbudowałem narzędzie, które generuje grafiki do sklepu i reklam na podstawie danych produktu. Powstało dzięki niemu 400 grafik.",
   year: "",
   tags: ["E-commerce", "AI generatywne"],
-  skills: ["imagegen", "llm", "python", "api", "docker"],
+  skills: ["llm", "python", "api", "docker"],
   featured: false,
   unlisted: true,
   meta: { client: "Sklep internetowy", role: "", period: "", status: "Zakończony, narzędzie nie jest już używane", stack: "Python · API modeli obrazów" },

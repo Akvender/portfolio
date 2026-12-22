@@ -37,16 +37,16 @@ export function About({ lang }: { lang: Lang }) {
   return (
     <section id="o-mnie" className="scroll-mt-[72px] bg-paper">
       <div className={`${container} ${sectionY} flex flex-col gap-16 lg:gap-24`}>
-        <div className={hasPhoto ? "grid gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1fr)] lg:items-center lg:gap-16" : ""}>
+        <div className={hasPhoto ? "grid gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:gap-20" : ""}>
           {hasPhoto && (
-            <Reveal>
+            <Reveal className="lg:order-2">
               <Image
                 src={asset(about.photo)}
                 alt={about.photoAlt}
-                width={1000}
+                width={1100}
                 height={1100}
-                sizes="(min-width: 1024px) 520px, 100vw"
-                className="aspect-[10/11] w-full rounded-xs object-cover"
+                sizes="(min-width: 1024px) 440px, 100vw"
+                className="aspect-square w-full max-w-[440px] lg:ml-auto rounded-xs object-cover"
               />
             </Reveal>
           )}
@@ -60,26 +60,6 @@ export function About({ lang }: { lang: Lang }) {
               ))}
             </div>
           </Reveal>
-        </div>
-
-        <div className="flex flex-col gap-6">
-          <Reveal>
-            <h3 className="font-display text-[26px] font-bold leading-[1.15]">{t.howIWork}</h3>
-          </Reveal>
-          {/* Oś czasu: kwadratowy znacznik i kropkowana linia prowadząca do następnego kroku. */}
-          <RevealGroup as="ol" className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-            {about.steps.map((s, i) => (
-              <RevealItem as="li" key={s.title} className="flex flex-col gap-4 lg:pr-8">
-                <div aria-hidden="true" className="flex items-center gap-3">
-                  <span className="size-3 shrink-0 bg-accent" />
-                  <span className="h-0 flex-1 border-t-2 border-dotted border-ink/30" />
-                </div>
-                <p className="text-[14px] font-semibold text-text-muted">{t.step} {i + 1}</p>
-                <h4 className="-mt-2 font-display text-[22px] font-bold leading-[1.2]">{s.title}</h4>
-                <p className="text-[15px] leading-[160%] text-text-muted">{s.text}</p>
-              </RevealItem>
-            ))}
-          </RevealGroup>
         </div>
 
         <div id="certyfikaty" className="flex scroll-mt-[88px] flex-col gap-6">

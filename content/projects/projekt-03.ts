@@ -17,7 +17,7 @@ export const projekt03: Project = {
     status: "Wdrożony, utrzymywany",
     stack: "n8n · SMSAPI · CRM · VPS · Docker",
   },
-  metrics: [],
+  metrics: [{ value: 2000, suffix: "+", label: "zgłoszeń obsłużonych od sierpnia 2026" }],
   architecture: {
     columns: [
       { title: "Wejście", items: ["Formularze Meta", "Formularz na stronie (WordPress, PHP)"] },
@@ -51,7 +51,7 @@ export const projekt03: Project = {
     {
       type: "results",
       title: "Co działa dziś.",
-      metrics: [],
+      metrics: [{ value: 2000, suffix: "+", label: "zgłoszeń obsłużonych od sierpnia 2026" }],
       proofs: [
         "Zgłoszenia z reklam i ze strony trafiają do bazy klientów bez ręcznego przepisywania.",
         "Zaraz po wysłaniu formularza pacjent dostaje SMS. Maile i powiadomienia dla zespołu też wysyłają się same.",
@@ -105,7 +105,7 @@ export const projekt03: Project = {
       {
         type: "results",
         title: "What runs today.",
-        metrics: [],
+        metrics: [{ value: 2000, suffix: "+", label: "leads handled since August 2026" }],
         proofs: [
           "Leads from ads and the website land in the customer database with no retyping.",
           "Right after submitting the form, the patient gets a text. Emails and team notifications go out on their own too.",

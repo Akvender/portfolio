@@ -4,52 +4,52 @@ import type { Lang } from "./i18n";
 export type Decision = "approve" | "limit" | "stop";
 
 const pl = {
-  title: "Przykład: klient pyta o rabat",
-  lead: "Agent czyta wiadomość, sprawdza magazyn i dostawę, a potem przygotowuje odpowiedź. Sam może dać najwyżej 5% rabatu, więc przy 10% czeka na decyzję człowieka.",
+  title: "Przykład: pacjent pisze z reklamy",
+  lead: "Agent zapisuje zgłoszenie, sprawdza wolne terminy i przygotowuje odpowiedź. Na pytania o zdrowie nie odpowiada, więc przekazuje je człowiekowi i czeka.",
   prompt: "W tym przykładzie decydujesz Ty.",
   note: "Symulacja w przeglądarce, dane przykładowe. Nic nie jest wysyłane.",
   restart: "Zacznij od nowa",
   inbox: "Nowa wiadomość",
-  message: "Dzień dobry, potrzebujemy 30 krzeseł konferencyjnych na 14 stycznia. Czy przy takiej liczbie dostaniemy 10% rabatu?",
+  message: "Dzień dobry, chcę umówić konsultację, najlepiej po 17. Biorę leki na rozrzedzenie krwi, czy muszę je odstawić?",
   log: "Dziennik agenta",
   steps: [
-    "Odczytane: 30 krzeseł, termin 14 stycznia, prośba o 10% rabatu",
-    "Magazyn: 46 sztuk, wystarczy",
-    "Dostawa na 14 stycznia: możliwa",
-    "Rabat 10%: powyżej mojego limitu 5%. Potrzebna decyzja człowieka",
+    "Odczytane: konsultacja, godzina po 17, pytanie o leki",
+    "Zgłoszenie zapisane w bazie klientów",
+    "Wolny termin: wtorek, 17:30",
+    "Pytanie medyczne: nie odpowiadam sam. Potrzebna decyzja człowieka",
   ],
-  question: "Odpowiedź jest gotowa. Jaki rabat wpisać?",
-  options: { approve: "Zgoda na 10%", limit: "Zostaw 5%", stop: "Nie wysyłaj" },
+  question: "Termin jest gotowy do wysłania. Co z pytaniem o leki?",
+  options: { approve: "Przekaż lekarzowi", limit: "Wyślij sam termin", stop: "Nie wysyłaj" },
   results: {
-    approve: "Człowiek zatwierdził rabat 10%. Odpowiedź wysłana, decyzja zapisana.",
-    limit: "Człowiek ustalił rabat 5%. Agent poprawił odpowiedź i ją wysłał.",
-    stop: "Człowiek zatrzymał wysyłkę. Wiadomość czeka na ręczną odpowiedź.",
+    approve: "Pacjent dostał termin i informację, że w sprawie leków odezwie się lekarz. Lekarz ma to pytanie u siebie.",
+    limit: "Pacjent dostał sam termin. Pytanie o leki czeka na odpowiedź zespołu.",
+    stop: "Wysyłka zatrzymana. Zgłoszenie jest w bazie i czeka na telefon z recepcji.",
   },
 };
 
 export type ApprovalText = typeof pl;
 
 const en: ApprovalText = {
-  title: "Example: a customer asks for a discount",
-  lead: "The agent reads the message, checks stock and delivery, then prepares a reply. It can give 5% at most on its own, so at 10% it waits for a person to decide.",
+  title: "Example: a patient writes from an ad",
+  lead: "The agent saves the lead, checks free slots and prepares a reply. It doesn't answer health questions, so it passes them to a person and waits.",
   prompt: "In this example, you decide.",
   note: "Runs in your browser on sample data. Nothing is sent.",
   restart: "Start again",
   inbox: "New message",
-  message: "Hello, we need 30 conference chairs for 14 January. Would we get a 10% discount on an order that size?",
+  message: "Hello, I'd like to book a consultation, preferably after 5 pm. I take blood thinners, do I need to stop them?",
   log: "Agent log",
   steps: [
-    "Read: 30 chairs, needed by 14 January, 10% discount requested",
-    "Stock: 46 units, enough",
-    "Delivery by 14 January: possible",
-    "10% discount: above my 5% limit. A person has to decide",
+    "Read: consultation, after 5 pm, question about medication",
+    "Lead saved in the customer database",
+    "Free slot: Tuesday, 5:30 pm",
+    "Medical question: I don't answer these. A person has to decide",
   ],
-  question: "The reply is ready. Which discount should it offer?",
-  options: { approve: "Approve 10%", limit: "Keep it at 5%", stop: "Don't send" },
+  question: "The appointment slot is ready to send. What about the question on medication?",
+  options: { approve: "Pass it to the dentist", limit: "Send the slot only", stop: "Don't send" },
   results: {
-    approve: "A person approved the 10% discount. Reply sent, decision logged.",
-    limit: "A person set the discount at 5%. The agent corrected the reply and sent it.",
-    stop: "A person stopped the reply. The message is waiting for a manual answer.",
+    approve: "The patient got the slot and a note that the dentist will be in touch about the medication. The dentist has the question.",
+    limit: "The patient got the slot only. The medication question is waiting for the team.",
+    stop: "Nothing was sent. The lead is saved and waiting for a call from the front desk.",
   },
 };
 

@@ -10,7 +10,6 @@ export const skillGroups = [
       { id: "agents", label: { pl: "Agenci AI", en: "AI agents" } },
       { id: "llm", label: { pl: "API OpenAI i Anthropic", en: "OpenAI and Anthropic APIs" } },
       { id: "speech", label: { pl: "Transkrypcja rozmów", en: "Call transcription" } },
-      { id: "imagegen", label: { pl: "Generowanie grafik", en: "Image generation" } },
     ],
   },
   {

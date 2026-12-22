@@ -23,26 +23,22 @@ const certIso = { src: "/images/cert-iso42001.webp", width: 1600, height: 2263, 
 const content = {
   pl: {
     hero: {
-      title: "Agenci AI i automatyzacje, nad którymi masz kontrolę.",
-      lead: "Łączę AI z programami, których firma już używa, na przykład z pocztą, bazą klientów czy systemem zamówień. AI czyta zgłoszenia, sprawdza dane i przygotowuje odpowiedzi, a ważne decyzje podejmuje człowiek. Pracuję z Łodzi i zdalnie.",
+      eyebrow: "Automatyzacje i agenci AI dla firm · Łódź i zdalnie",
+      note: "Pierwsza rozmowa jest bezpłatna. Odpowiadam w ciągu 3 dni roboczych.",
+      title: "Automatyzuję zgłoszenia, zamówienia i powtarzalne pytania. Decyzje zostają po stronie człowieka.",
+      lead: "Łączę AI z programami, których Twoja firma już używa, takimi jak poczta, baza klientów czy system zamówień. Zaczynamy od jednego procesu, który dziś zabiera najwięcej czasu.",
       photo,
       photoAlt: "Robert Świeboda — portret na ciemnym tle",
     },
     about: {
-      /** Zdjęcie przy pracy; pusty = sekcja w jednej kolumnie. */
-      photo: "",
-      photoAlt: "",
-      title: "O mnie",
+      /** Zdjęcie obok tekstu; pusty = sekcja w jednej kolumnie. */
+      photo: "/images/robert-o-mnie.webp",
+      photoAlt: "Robert Świeboda w czarnej koszuli na ciemnym tle",
+      title: "Kto za tym stoi",
       paragraphs: [
-        "Komercyjnie pracuję od 2025 roku. Przez ponad rok budowałem system transkrypcji i analizy rozmów dla call center, a od lipca 2026 roku pracuję w agencji marketingowej i prowadzę własne projekty. Studiuję informatykę na Politechnice Łódzkiej.",
-        "Prowadzę wdrożenie od pierwszej rozmowy do codziennej opieki: ustalam zakres z klientem, łączę systemy i odpowiadam za to, żeby działały po uruchomieniu. Od ponad roku koordynuję też obsługę techniczną zawodów pływackich.",
-        "Sam na co dzień pracuję z agentami AI. Oni piszą kod, a ja ustalam wymagania, pilnuję testów i decyduję, co trafia do użytku. W grudniu 2026 roku zdałem egzamin na audytora wewnętrznego według ISO/IEC 42001, czyli normy o tym, jak firma powinna nadzorować swoje systemy AI.",
-      ],
-      steps: [
-        { title: "Analiza procesu", text: "Rozmawiam z osobami, które wykonują tę pracę, i oglądam ich dokumenty. Ustalamy, co zabiera najwięcej czasu i co warto zautomatyzować." },
-        { title: "Prototyp", text: "Powstaje prosta wersja, którą można wypróbować na przykładowych danych. Widać, czy pomysł się sprawdza, zanim ruszy pełna budowa." },
-        { title: "Wdrożenie", text: "Łączę rozwiązanie z programami, których firma już używa. Sprawdzam je na testach i dopiero potem uruchamiam w codziennej pracy." },
-        { title: "Utrzymanie", text: "Pilnuję, żeby system działał. Gdy coś się zepsuje, dostaję powiadomienie i mogę szybko zareagować." },
+        "Prowadzę wdrożenie od pierwszej rozmowy do codziennej opieki: ustalam zakres z klientem, łączę systemy i odpowiadam za to, żeby działały po uruchomieniu. Pracuję z Łodzi i zdalnie.",
+        "Przez ponad rok budowałem system transkrypcji i analizy rozmów dla call center. Od lipca 2026 roku pracuję w agencji marketingowej i prowadzę własne projekty. Komercyjnie pracuję od 2025 roku, a równolegle studiuję informatykę na Politechnice Łódzkiej.",
+        "Na co dzień pracuję z agentami AI: one piszą kod, a ja ustalam wymagania, pilnuję testów i decyduję, co trafia do użytku.",
       ],
     },
     proofs: [
@@ -84,25 +80,21 @@ const content = {
   },
   en: {
     hero: {
-      title: "AI agents and automations that stay under your control.",
-      lead: "I connect AI to the programs a company already uses, such as email, the customer database or the order system. AI reads requests, checks data and prepares replies, while people make the important decisions. I work from Łódź, Poland and remotely.",
+      eyebrow: "Automation and AI agents for companies · Łódź, Poland and remote",
+      note: "The first talk is free. I reply within 3 working days.",
+      title: "I automate leads, orders and repeated questions. The decisions stay with people.",
+      lead: "I connect AI to the programs your company already uses, such as email, the customer database or the order system. We start with one process that takes the most time today.",
       photo,
       photoAlt: "Robert Świeboda — portrait on a dark background",
     },
     about: {
-      photo: "",
-      photoAlt: "",
-      title: "About me",
+      photo: "/images/robert-o-mnie.webp",
+      photoAlt: "Robert Świeboda in a black shirt on a dark background",
+      title: "Who is behind this",
       paragraphs: [
-        "I have worked commercially since 2025. I spent over a year building a call transcription and analysis system for a call center. Since July 2026 I have worked at a marketing agency and run my own projects. I study computer science at Lodz University of Technology.",
-        "I run a project from the first talk to everyday care: I agree the scope with the client, connect the systems and make sure they keep working after launch. For over a year I have also coordinated technical support at swimming competitions.",
-        "I work with AI agents every day myself. They write the code, while I set the requirements, look after the tests and decide what goes into use. In December 2026 I passed the internal auditor exam for ISO/IEC 42001, a standard on how a company should oversee its AI systems.",
-      ],
-      steps: [
-        { title: "Process analysis", text: "I talk to the people who do the work and look at their documents. Together we find what takes the most time and what is worth automating." },
-        { title: "Prototype", text: "I build a simple version you can try on sample data. It shows whether the idea works before the full build starts." },
-        { title: "Launch", text: "I connect the solution to the programs the company already uses. It goes through testing first and only then into daily work." },
-        { title: "Maintenance", text: "I keep an eye on the system. When something breaks, I get a notification and can react quickly." },
+        "I run a project from the first talk to everyday care: I agree the scope with the client, connect the systems and make sure they keep working after launch. I work from Łódź, Poland and remotely.",
+        "I spent over a year building a call transcription and analysis system for a call center. Since July 2026 I have worked at a marketing agency and run my own projects. I have worked commercially since 2025 and study computer science at Lodz University of Technology.",
+        "I work with AI agents every day: they write the code, while I set the requirements, look after the tests and decide what goes into use.",
       ],
     },
     proofs: [

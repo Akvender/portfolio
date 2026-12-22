@@ -22,7 +22,7 @@ export type CaseIntro = {
 const pl: Record<string, CaseIntro> = {
   "formularze-crm-powiadomienia": {
     headline: "Pacjent zostawia numer i od razu dostaje SMS",
-    lead: "System dla kliniki dentystycznej, który sam przyjmuje zgłoszenia z reklam i ze strony. Zbudowałem go w około dwa miesiące i nadal utrzymuję.",
+    lead: "System dla kliniki dentystycznej, który sam przyjmuje zgłoszenia z reklam i ze strony. Działa od sierpnia 2026 i obsłużył już ponad 2000 zgłoszeń. Zbudowałem go w około dwa miesiące i nadal utrzymuję.",
     brief: [
       "Zgłoszenia przychodzą z reklam i ze strony. Każde trzeba zapisać, przekazać zespołowi i szybko na nie odpowiedzieć.",
       "Formularze, baza klientów, SMS-y i poczta są połączone. Zgłoszenie samo trafia tam, gdzie trzeba.",
@@ -117,7 +117,7 @@ const pl: Record<string, CaseIntro> = {
 const en: Record<string, CaseIntro> = {
   "formularze-crm-powiadomienia": {
     headline: "A patient leaves a number and gets a text right away",
-    lead: "A system for a dental clinic that takes in leads from ads and the website on its own. I built it in about two months and still maintain it.",
+    lead: "A system for a dental clinic that takes in leads from ads and the website on its own. It has run since August 2026 and handled over 2,000 leads. I built it in about two months and still maintain it.",
     brief: [
       "Leads come from ads and the website. Each one has to be saved, passed to the team and answered quickly.",
       "The forms, customer database, texts and email are connected. A lead goes where it should on its own.",

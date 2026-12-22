@@ -40,12 +40,16 @@ export function ContactDialog({ lang }: { lang: Lang }) {
   const [topic, setTopic] = useState(0);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
+  const [programs, setPrograms] = useState("");
   const [error, setError] = useState(false);
   const [ready, setReady] = useState(false);
   const [copied, setCopied] = useState<"message" | "email" | null>(null);
-  const ids = { title: useId(), message: useId(), name: useId(), error: useId() };
+  const ids = { title: useId(), message: useId(), name: useId(), programs: useId(), error: useId() };
 
   const subject = `${t.topics[topic].subject}${name.trim() ? ` · ${name.trim()}` : ""}`;
+  // Pytanie o programy dotyczy tylko realizacji projektu (pierwszy temat).
+  const isProject = topic === 0;
+  const body = isProject && programs.trim() ? `${message.trim()}\n\n${f.programsLine}: ${programs.trim()}` : message.trim();
 
   useEffect(() => {
     const dialog = ref.current;
@@ -79,7 +83,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
   }, []);
 
   const copy = async (what: "message" | "email") => {
-    const text = what === "email" ? site.email : `${site.email}\n${subject}\n\n${message.trim()}`;
+    const text = what === "email" ? site.email : `${site.email}\n${subject}\n\n${body}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopied(what);
@@ -96,7 +100,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
       messageRef.current?.focus();
       return;
     }
-    window.location.href = mailto(subject, message.trim());
+    window.location.href = mailto(subject, body);
     setReady(true);
   };
 
@@ -138,7 +142,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
             <p className="font-mono text-[15px] text-text-on-dark select-all">{site.email}</p>
             <div className="rounded-xs border border-border-on-dark bg-ink-strong p-4 text-[15px] leading-[160%]">
               <p className="font-semibold">{subject}</p>
-              <p className="mt-2 whitespace-pre-line text-text-muted-on-dark">{message.trim()}</p>
+              <p className="mt-2 whitespace-pre-line text-text-muted-on-dark">{body}</p>
             </div>
             <div className="flex flex-wrap gap-3">
               <button
@@ -182,12 +186,12 @@ export function ContactDialog({ lang }: { lang: Lang }) {
 
             <div className="flex flex-col gap-2">
               <label htmlFor={ids.message} className="text-[14px] font-semibold">
-                {f.message}
+                {isProject ? f.process : f.message}
               </label>
               <textarea
                 ref={messageRef}
                 id={ids.message}
-                rows={6}
+                rows={4}
                 value={message}
                 onChange={(e) => {
                   setMessage(e.target.value);
@@ -196,7 +200,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
                 placeholder={t.topics[topic].hint}
                 aria-invalid={error}
                 aria-describedby={error ? ids.error : undefined}
-                className={`${field} min-h-[160px] resize-y leading-[150%]`}
+                className={`${field} min-h-[120px] resize-y leading-[150%]`}
               />
               {error && (
                 <p id={ids.error} className="text-[14px] font-semibold text-accent">
@@ -204,6 +208,15 @@ export function ContactDialog({ lang }: { lang: Lang }) {
                 </p>
               )}
             </div>
+
+            {isProject && (
+              <div className="flex flex-col gap-2">
+                <label htmlFor={ids.programs} className="text-[14px] font-semibold">
+                  {f.programs}
+                </label>
+                <input id={ids.programs} type="text" placeholder={f.programsHint} value={programs} onChange={(e) => setPrograms(e.target.value)} className={field} />
+              </div>
+            )}
 
             <div className="flex flex-col gap-2">
               <label htmlFor={ids.name} className="text-[14px] font-semibold">

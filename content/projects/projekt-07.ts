@@ -3,7 +3,7 @@ import type { Project } from "./types";
 /** Agent obsługi klienta dla fikcyjnej wypożyczalni rowerów. Liczby z README, eval/results.md i SOLUTION.md w publicznym repo. */
 export const projekt07: Project = {
   slug: "agent-obslugi-klienta",
-  number: "02",
+  number: "04",
   title: "Agent AI, który odpowiada tylko na podstawie danych",
   description: "Asystent dla wypożyczalni rowerów: szuka w regulaminie, sprawdza rezerwacje i liczy zwroty. Czego nie wie, przekazuje obsłudze. Kod i wyniki testów są publiczne.",
   year: "2026",
@@ -14,7 +14,7 @@ export const projekt07: Project = {
     client: "Zadanie rekrutacyjne, fikcyjna firma",
     role: "Decyzje projektowe i kontrola wyników; kod i testy pisane z agentami AI",
     period: "Październik i listopad 2026",
-    status: "Ukończony, kod publiczny",
+    status: "Projekt demonstracyjny, kod publiczny",
     stack: "Python · API modeli językowych · pytest · GitHub Actions",
   },
   metrics: [],
@@ -70,7 +70,7 @@ export const projekt07: Project = {
       client: "Recruitment task, fictional company",
       role: "Design decisions and quality control; code and tests written with AI agents",
       period: "October and November 2026",
-      status: "Completed, public code",
+      status: "Demo project, public code",
       stack: "Python · Language-model APIs · pytest · GitHub Actions",
     },
     architecture: {

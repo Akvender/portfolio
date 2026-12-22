@@ -9,8 +9,8 @@ import { projekt07 } from "./projekt-07";
 
 export type { Project } from "./types";
 
-/** Kolejność = kolejność na stronie (pole `number` idzie za nią). Wyróżnione najpierw: CRM, agent obsługi klienta, mleczarnia. Nowy projekt: nowy plik + jedna linia tutaj. */
-const projects: Project[] = [projekt03, projekt07, mleczarnia, projekt05, projekt06, projekt02];
+/** Kolejność = kolejność na stronie (pole `number` idzie za nią). Wyróżnione najpierw: klinika, call center, mleczarnia, projekt demonstracyjny. Nowy projekt: nowy plik + jedna linia tutaj. */
+const projects: Project[] = [projekt03, projekt05, mleczarnia, projekt07, projekt06, projekt02];
 
 /** Projekt w danym języku. `translated` = szczegóły case study są w tym języku. */
 export type LocalizedProject = Omit<Project, "en"> & { translated: boolean };
