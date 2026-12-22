@@ -87,7 +87,7 @@ export function CertCard({ proof, t }: { proof: Proof; t: UI["cert"] }) {
           </button>
         </div>
         <div className="flex flex-col gap-6 p-5 md:p-8">
-          <Image src={asset(proof.src)} alt={proof.alt} width={proof.width} height={proof.height} sizes="(min-width: 1100px) 1036px, 100vw" className="w-full rounded-[2px] border border-border" />
+          <Image src={asset(proof.src)} alt={proof.alt} width={proof.width} height={proof.height} sizes="(min-width: 1100px) 1036px, 100vw" className={`w-full rounded-[2px] border border-border ${proof.height > proof.width ? "mx-auto max-w-[760px]" : ""}`} />
           {proof.text && <p className="max-w-[70ch] text-[16px] leading-[165%] text-text-primary/85">{proof.text}</p>}
           <a
             href={asset(proof.src)}
