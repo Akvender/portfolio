@@ -11,10 +11,10 @@ import { container, h2 } from "@/lib/ui";
 export type FeaturedProject = { slug: string; title: string; description: string; status: string; scene?: Scene };
 
 /**
- * Wybrane realizacje: krótki pas trzech projektów (pole `featured`) ze statusem, tuż pod hero.
- * Pełna lista zostaje w mapie umiejętności poniżej.
+ * Wybrane realizacje: karty projektów z polem `featured`, ze statusem; najpierw realne wdrożenia.
+ * Pozostałe projekty są linkami pod kartami.
  */
-export function Featured({ projects, total, lang }: { projects: FeaturedProject[]; total: number; lang: Lang }) {
+export function Featured({ projects, others, lang }: { projects: FeaturedProject[]; others: { slug: string; title: string }[]; lang: Lang }) {
   const t = uiExtra[lang];
   if (projects.length === 0) return null;
   return (
@@ -24,17 +24,10 @@ export function Featured({ projects, total, lang }: { projects: FeaturedProject[
           <h2 id="realizacje-tytul" className={`${h2} mark-heading text-balance`}>{t.featured.title}</h2>
           <div className="flex flex-col items-start gap-3">
             <p className="max-w-[52ch] text-[16px] leading-[155%] text-text-muted">{t.featured.lead}</p>
-            <Link
-              href={localePath(lang, "/#umiejetnosci")}
-              className="group inline-flex min-h-[44px] items-center gap-2 text-[15px] font-semibold underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
-            >
-              {t.featured.all(total)}
-              <Arrow dir="down" className="transition-transform duration-200 group-hover:translate-y-0.5" />
-            </Link>
           </div>
         </Reveal>
 
-        <RevealGroup as="ul" className="grid gap-4 md:grid-cols-3">
+        <RevealGroup as="ul" className="grid gap-4 md:grid-cols-2">
           {projects.map((p) => (
             <RevealItem as="li" key={p.slug} className="group relative flex min-w-0 flex-col overflow-hidden rounded-xs border border-border bg-white transition-colors duration-200 hover:border-ink focus-within:border-ink">
               {p.scene && <CardScene scene={p.scene} />}
@@ -50,7 +43,7 @@ export function Featured({ projects, total, lang }: { projects: FeaturedProject[
                   {p.title}
                 </Link>
               </h3>
-              <p className="text-[15px] leading-[150%] text-text-muted">{p.description}</p>
+              <p className="text-[15px] leading-[150%] text-text-muted">{t.featured.texts[p.slug] ?? p.description}</p>
               <span aria-hidden="true" className="mt-auto inline-flex items-center gap-2 pt-2 text-[15px] font-semibold">
                 {t.featured.open}
                 <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
@@ -59,6 +52,15 @@ export function Featured({ projects, total, lang }: { projects: FeaturedProject[
             </RevealItem>
           ))}
         </RevealGroup>
+        {others.map((p) => (
+          <p key={p.slug} className="text-[16px] text-text-muted">
+            {t.featured.also}{" "}
+            <Link href={localePath(lang, `/projekty/${p.slug}/`)} className="inline-flex min-h-[44px] items-center gap-2 font-semibold text-text-primary underline decoration-ink/30 underline-offset-4 hover:decoration-ink">
+              {p.title}
+              <Arrow />
+            </Link>
+          </p>
+        ))}
       </div>
     </section>
   );

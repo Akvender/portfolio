@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactLink } from "@/components/site/ContactLink";
-import { ToolsMarquee } from "@/components/home/ToolsMarquee";
+import { ProofBar } from "@/components/home/Offer";
 import { type Lang, localePath, ui } from "@/content/i18n";
 import { getContent, site } from "@/content/site";
 import { asset, container } from "@/lib/ui";
@@ -10,7 +10,7 @@ import { asset, container } from "@/lib/ui";
 /**
  * Hero = wizytówka na granacie: po lewej co robię i dwie akcje, po prawej karta-identyfikator
  * (portret + imię, rola, e-mail). Mieści się na pierwszym ekranie 1440×900.
- * Jedyny pomarańczowy przycisk na ekranie to główna akcja (prowadzi do wybranych realizacji).
+ * Jedyny pomarańczowy przycisk na ekranie to główna akcja (otwiera okno kontaktu).
  * Wejście w czystym CSS (klasy .intro-*), bez czekania na hydrację (LCP).
  */
 export function Hero({ lang }: { lang: Lang }) {
@@ -18,14 +18,15 @@ export function Hero({ lang }: { lang: Lang }) {
   const t = ui[lang].hero;
   const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
   const hasPhoto = !hero.photo.includes("placeholder");
-  const portrait = "aspect-[4/3] w-full md:aspect-[4/5] md:max-h-[42svh]";
+  const portrait = "aspect-[4/3] w-full md:aspect-[4/5] md:max-h-[36svh]";
 
   return (
     <section className="flex min-h-[100svh] flex-col overflow-x-clip bg-ink pt-[72px] text-text-on-dark">
-      <div className={`${container} grid flex-1 items-center gap-12 py-10 md:py-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20`}>
-        <div className="flex flex-col gap-7">
+      <div className={`${container} grid flex-1 items-center gap-10 py-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20`}>
+        <div className="flex flex-col gap-5">
+          <p className="intro-up text-[15px] font-semibold text-accent">{hero.eyebrow}</p>
           <h1
-            className="intro-up max-w-[18ch] font-display text-[clamp(40px,4.6vw,66px)] font-extrabold leading-[1] tracking-[-0.03em] text-balance"
+            className="intro-up max-w-[27ch] font-display text-[clamp(32px,3.2vw,46px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-balance"
             style={d(60)}
           >
             {hero.title}
@@ -34,20 +35,22 @@ export function Hero({ lang }: { lang: Lang }) {
             {hero.lead}
           </p>
           <div className="intro-up flex flex-wrap items-center gap-3 pt-1" style={d(280)}>
-            <Link
-              href={localePath(lang, "/#realizacje")}
-              className="group inline-flex min-h-[52px] items-center gap-3 rounded-xs bg-accent px-6 text-[16px] font-semibold text-on-accent transition-[background-color,transform] duration-200 hover:bg-[#ff8a3d] active:scale-[0.98]"
-            >
-              {t.primary}
-              <Arrow dir="down" className="transition-transform duration-200 group-hover:translate-y-0.5" />
-            </Link>
             <ContactLink
               href={localePath(lang, "/#kontakt")}
-              className="inline-flex min-h-[52px] items-center rounded-xs border border-border-on-dark px-6 text-[16px] font-semibold transition-colors duration-200 hover:border-text-muted-on-dark active:bg-ink-soft"
+              topic={0}
+              className="inline-flex min-h-[52px] items-center rounded-xs bg-accent px-6 text-[16px] font-semibold text-on-accent transition-[background-color,transform] duration-200 hover:bg-[#ff8a3d] active:scale-[0.98]"
+            >
+              {t.primary}
+            </ContactLink>
+            <Link
+              href={localePath(lang, "/#realizacje")}
+              className="group inline-flex min-h-[52px] items-center gap-3 rounded-xs border border-border-on-dark px-6 text-[16px] font-semibold transition-colors duration-200 hover:border-text-muted-on-dark active:bg-ink-soft"
             >
               {t.secondary}
-            </ContactLink>
+              <Arrow dir="down" className="transition-transform duration-200 group-hover:translate-y-0.5" />
+            </Link>
           </div>
+          <p className="intro-up text-[14px] text-text-muted-on-dark" style={d(320)}>{hero.note}</p>
         </div>
 
         <figure className="intro-clip mx-auto w-full max-w-[440px] lg:mx-0 lg:justify-self-end" style={d(220)}>
@@ -91,15 +94,8 @@ export function Hero({ lang }: { lang: Lang }) {
         </figure>
       </div>
 
-      <div className={`${container} intro-up pb-8`} style={d(380)}>
-        <div className="flex flex-col gap-4 border-t border-border-on-dark pt-6 md:flex-row md:items-center md:gap-10">
-          <p className="shrink-0 text-[14px] font-semibold text-text-muted-on-dark">{t.toolsLabel}</p>
-          <ToolsMarquee lang={lang} />
-          <Link href={localePath(lang, "/#realizacje")} className="group hidden min-h-[44px] shrink-0 items-center gap-2 text-[14px] font-semibold text-text-muted-on-dark hover:text-accent lg:inline-flex">
-            {t.scroll}
-            <Arrow dir="down" className="animate-[nudge_2.4s_ease-in-out_3] transition-transform duration-200 group-hover:translate-y-0.5 motion-reduce:animate-none" />
-          </Link>
-        </div>
+      <div className={`${container} intro-up pb-4`} style={d(380)}>
+        <ProofBar lang={lang} />
       </div>
     </section>
   );

@@ -3,13 +3,13 @@ import type { Project } from "./types";
 /** Call-center z transkrypcją i analizą rozmów (OZE). Projekt okresowy pod konkretną ofertę; licznik obejmuje wszystkie rozmowy. */
 export const projekt05: Project = {
   slug: "call-center-analiza-rozmow",
-  number: "04",
+  number: "02",
   title: "Transkrypcja i analiza rozmów dla firmy z branży OZE",
-  description: "Narzędzie call-center: rozmowy są transkrybowane, a modele językowe analizują ich treść. Skala: ponad 5000 rozmów w ciągu 3 miesięcy.",
+  description: "Rozmowy zamieniają się w tekst, a AI wybiera z nich najważniejsze informacje. Przez narzędzie przeszło ponad 5000 rozmów w 3 miesiące.",
   year: "",
   tags: ["Call-center", "AI"],
   skills: ["speech", "llm", "agents", "sms", "crm", "n8n", "make", "postgres", "docker", "linux", "monitoring", "api"],
-  featured: false,
+  featured: true,
   meta: { client: "Firma z branży OZE", role: "Analiza rozmów przez model językowy, integracja z Twilio, serwer i wdrożenie", period: "", status: "Zakończony (projekt okresowy)", stack: "Twilio · n8n · PostgreSQL · Docker" },
   metrics: [{ value: 5000, suffix: "+", label: "wszystkich rozmów w ciągu 3 miesięcy" }],
   architecture: {
@@ -43,7 +43,7 @@ export const projekt05: Project = {
   // Wersja angielska
   en: {
     title: "Call transcription and analysis for a renewable-energy company",
-    description: "A call-center tool: calls are transcribed and language models analyze what was said. Scale: over 5,000 calls in 3 months.",
+    description: "Calls become text and AI picks out the most important information. Over 5,000 calls went through the tool in 3 months.",
     tags: ["Call center", "AI"],
     meta: { client: "Renewable-energy company", role: "Call analysis with a language model, Twilio integration, server and deployment", status: "Completed (time-limited project)", stack: "Twilio · n8n · PostgreSQL · Docker" },
     architecture: {

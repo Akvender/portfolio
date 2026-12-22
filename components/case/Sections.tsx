@@ -24,7 +24,7 @@ export function CaseHero({ project, intro, lang }: { project: Project; intro: Ca
   return (
     <section className="bg-ink pt-[72px] text-text-on-dark">
       <div className={`${container} py-10 lg:py-16`}>
-        <Link href={localePath(lang, "/#umiejetnosci")} className="intro-up inline-flex min-h-[44px] w-fit items-center gap-2 text-[15px] font-semibold text-text-muted-on-dark hover:text-text-on-dark" style={d(0)}>
+        <Link href={localePath(lang, "/#realizacje")} className="intro-up inline-flex min-h-[44px] w-fit items-center gap-2 text-[15px] font-semibold text-text-muted-on-dark hover:text-text-on-dark" style={d(0)}>
           <span aria-hidden="true">←</span> {t.back}
         </Link>
         <div className="mt-6 grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:items-center lg:gap-16">

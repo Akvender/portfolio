@@ -64,7 +64,7 @@ export const mleczarnia: Project = {
       modulesTitle: "Moduły systemu (docelowo)",
       modules: [
         { title: "Biuro", text: "Wpisuje zamówienia, widzi status realizacji. Pierwsza wersja działa testowo." },
-        { title: "Laboratorium", text: "Bilans masy. Wstrzymany do walidacji z laborantką." },
+        { title: "Laboratorium", text: "Bilans masy." },
         { title: "Produkcja i magazyn", text: "Widzi zamówienia od razu, bez telefonów z wagą." },
         { title: "Zamówienia od dystrybutorów", text: "Osobny kanał wejścia danych do tego samego rdzenia." },
         { title: "Administrator", text: "Nadzoruje reguły, produkty, trasy i uprawnienia." },
@@ -90,23 +90,14 @@ export const mleczarnia: Project = {
     },
     {
       type: "impact",
-      title: "Co jest jeszcze w budowie.",
-      text: "Przed nami prawdziwe logowanie, docelowy model danych i testy w mleczarni. Moduł laboratorium świadomie wstrzymaliśmy, dopóki laborantka nie potwierdzi założeń bilansu masy. Prototyp nie korzysta jeszcze z AI.",
+      title: "Na jakim etapie jest system.",
+      text: "System jest w budowie, przed testami w mleczarni. Pierwszy etap obejmuje kartę zamówień, wysyłkę na produkcję, plik importu WZ do Comarch Optima i zestawienia sprzedaży.",
     },
     {
       type: "approach",
       title: "Co znaczy kreska na karcie.",
       quote: "Kreska w polu karty zamówień znaczy „ten sklep świadomie nie zamawia”.",
       quoteAuthor: "Dla pracowników kreska i puste pole znaczą co innego, więc system nie może tej różnicy zgubić.",
-    },
-    {
-      type: "roadmap",
-      title: "Plany na kolejne etapy",
-      items: [
-        { title: "Etap 1 w mleczarni", text: "Karta zamówień, wysyłka na produkcję, plik importu WZ do Comarch Optima, zestawienia sprzedaży." },
-        { title: "Planowanie produkcji", text: "Moduł laboratorium i bilansu masy, po potwierdzeniu założeń przez laborantkę." },
-        { title: "Krótkie szkolenia z AI", text: "Dla pracowników, na przykładach z ich własnej pracy. Tak, żeby pracownik nadzorował system, który przejmuje od niego powtarzalną część pracy." },
-      ],
     },
   ],
   // Wersja angielska
@@ -157,7 +148,7 @@ export const mleczarnia: Project = {
         modulesTitle: "System modules (target)",
         modules: [
           { title: "Office", text: "Enters orders and sees their status. A first version runs in testing." },
-          { title: "Laboratory", text: "Mass balance. On hold until it is validated with the lab technician." },
+          { title: "Laboratory", text: "Mass balance." },
           { title: "Production and warehouse", text: "Sees orders right away, with no phone calls about weights." },
           { title: "Distributor orders", text: "A separate input channel feeding the same core." },
           { title: "Administrator", text: "Manages rules, products, routes and permissions." },
@@ -183,23 +174,14 @@ export const mleczarnia: Project = {
       },
       {
         type: "impact",
-        title: "What is still in development.",
-        text: "Still ahead: proper login, the final data model and tests at the dairy. We put the laboratory module on hold on purpose until the lab technician confirms the mass balance assumptions. The prototype does not use AI yet.",
+        title: "Where the system stands.",
+        text: "The system is in development, before tests at the dairy. The first stage covers the order card, sending orders to production, the WZ import file for Comarch Optima and sales summaries.",
       },
       {
         type: "approach",
         title: "What a dash on the card means.",
         quote: "A dash on the order card means “this shop is deliberately not ordering”.",
         quoteAuthor: "To the staff, a dash and an empty field mean different things, so the system must not lose that difference.",
-      },
-      {
-        type: "roadmap",
-        title: "Plans for the next stages",
-        items: [
-          { title: "Stage 1 at the dairy", text: "Order card, sending to production, WZ import file for Comarch Optima, sales summaries." },
-          { title: "Production planning", text: "The laboratory and mass balance module, once the lab technician confirms the assumptions." },
-          { title: "Short AI training", text: "For staff, using examples from their own work, so that people supervise the system that takes over the repetitive part." },
-        ],
       },
     ],
   },

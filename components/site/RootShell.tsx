@@ -19,6 +19,9 @@ export const fontClasses = `${rubik.variable} ${lato.variable} ${mono.variable}`
 export const absoluteUrl = (path: string) => `${site.url}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
 /** Metadane strony w danym języku + linki do wersji w drugim języku (hreflang). */
+/** Technologie w stopce; każda występuje w opisanych projektach. */
+const TECHNOLOGIES: (string | Record<Lang, string>)[] = ["n8n", "Make", "Python", "TypeScript", "Node.js", { pl: "API modeli językowych", en: "Language-model APIs" }, "Docker", "Linux", "PostgreSQL", "Grafana", "Prometheus", "Twilio", "Meta", "WordPress"];
+
 export function pageMetadata(lang: Lang, path: string, title?: string, description?: string): Metadata {
   const t = ui[lang];
   return {
@@ -101,6 +104,10 @@ export function RootShell({ lang, children }: { lang: Lang; children: React.Reac
           <Nav lang={lang} />
           <main id="main">{children}</main>
           <footer className="border-t border-border-on-dark bg-ink text-text-muted-on-dark">
+            <div className={`${container} border-b border-border-on-dark py-6 text-[14px] leading-[160%]`}>
+              <p className="font-semibold text-text-on-dark">{t.footer.tech}</p>
+              <p className="mt-1">{TECHNOLOGIES.map((x) => (typeof x === "string" ? x : x[lang])).join(" · ")}</p>
+            </div>
             <div className={`${container} flex min-h-[72px] flex-wrap items-center justify-between gap-2 py-4 text-[14px]`}>
               <p>
                 © {new Date().getFullYear()} {site.name}

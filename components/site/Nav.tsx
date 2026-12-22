@@ -19,7 +19,9 @@ export function Nav({ lang }: { lang: Lang }) {
   const t = ui[lang].nav;
   const other: Lang = lang === "pl" ? "en" : "pl";
   const LINKS = [
-    { id: "umiejetnosci", label: t.skills, href: localePath(lang, "/#umiejetnosci") },
+    { id: "pomoc", label: t.help, href: localePath(lang, "/#pomoc") },
+    { id: "realizacje", label: t.work, href: localePath(lang, "/#realizacje") },
+    { id: "start", label: t.process, href: localePath(lang, "/#start") },
     { id: "o-mnie", label: t.about, href: localePath(lang, "/#o-mnie") },
   ];
   const pathname = usePathname();
@@ -108,7 +110,7 @@ export function Nav({ lang }: { lang: Lang }) {
         </Link>
 
         {/* Desktop */}
-        <ul className="hidden items-center gap-6 md:flex">
+        <ul className="hidden items-center gap-5 lg:flex">
           {LINKS.map((link) => (
             <li key={link.id} className="relative">
               {/* Kreska nad linkiem; aktywna sekcja ma ją w kolorze akcentu i grubszą. */}
@@ -123,7 +125,7 @@ export function Nav({ lang }: { lang: Lang }) {
               )}
               <Link
                 href={link.href}
-                className={`group flex min-h-[44px] min-w-[150px] items-center justify-between gap-4 pt-1 text-[15px] font-semibold transition-colors duration-200 ${
+                className={`group flex min-h-[44px] min-w-[96px] xl:min-w-[120px] items-center justify-between gap-4 pt-1 text-[15px] font-semibold transition-colors duration-200 ${
                   active === link.id ? "text-text-on-dark" : "text-text-muted-on-dark hover:text-text-on-dark"
                 }`}
               >
@@ -145,7 +147,7 @@ export function Nav({ lang }: { lang: Lang }) {
           </li>
           <li>
             <ContactLink
-              href={localePath(lang, "/#kontakt")}
+              href={localePath(lang, "/#kontakt")} topic={0}
               className="inline-flex min-h-[44px] items-center rounded-xs border border-border-on-dark px-5 text-[15px] font-semibold text-text-on-dark transition-colors duration-200 hover:border-accent hover:text-accent"
             >
               {t.contact}
@@ -154,9 +156,9 @@ export function Nav({ lang }: { lang: Lang }) {
         </ul>
 
         {/* Mobile: przycisk kontaktu zawsze widoczny + przełącznik menu */}
-        <div className="flex items-center gap-3 md:hidden">
+        <div className="flex items-center gap-3 lg:hidden">
         <ContactLink
-          href={localePath(lang, "/#kontakt")}
+          href={localePath(lang, "/#kontakt")} topic={0}
           onOpen={() => setOpen(false)}
           className="inline-flex min-h-[44px] items-center rounded-xs border border-border-on-dark px-3.5 text-[14px] font-semibold text-text-on-dark"
         >
@@ -169,7 +171,7 @@ export function Nav({ lang }: { lang: Lang }) {
           aria-controls="menu-mobilne"
           aria-label={open ? t.menuClose : t.menuOpen}
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-text-on-dark md:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-text-on-dark lg:hidden"
         >
           <span aria-hidden="true" className="text-[15px] font-semibold">
             {open ? t.close : t.menu}
@@ -195,7 +197,7 @@ export function Nav({ lang }: { lang: Lang }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 top-[72px] z-40 bg-ink md:hidden"
+            className="fixed inset-0 top-[72px] z-40 bg-ink lg:hidden"
           >
             <ul className={`${container} flex flex-col gap-2 pt-8`}>
               {LINKS.map((link, i) => (
@@ -223,7 +225,7 @@ export function Nav({ lang }: { lang: Lang }) {
               </li>
               <li className="pt-6">
                 <ContactLink
-                  href={localePath(lang, "/#kontakt")}
+                  href={localePath(lang, "/#kontakt")} topic={0}
                   onOpen={() => setOpen(false)}
                   className="inline-flex min-h-[52px] w-full items-center justify-center rounded-xs bg-accent px-5 text-[16px] font-semibold text-on-accent transition-colors duration-200 hover:bg-[#ff8a3d]"
                 >
