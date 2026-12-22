@@ -17,6 +17,7 @@ export const site = {
 
 const photo = "/images/portrait-robert.webp";
 const cert = { src: "/images/cert-aidevs4.webp", width: 1600, height: 1131, badge: "/images/badge-aidevs4.webp" };
+const certIso = { src: "/images/cert-iso42001.webp", width: 1600, height: 2263, badge: "/images/badge-pcc-cert.webp" };
 
 /** Treści strony głównej w obu językach. Ton: pokazuję, co umiem i co zbudowałem — bez sprzedawania. */
 const content = {
@@ -46,6 +47,13 @@ const content = {
       ],
     },
     proofs: [
+      {
+        ...certIso,
+        alt: "Certyfikat audytora wewnętrznego systemu zarządzania sztuczną inteligencją według ISO/IEC 42001:2023, wystawiony przez PCC-CERT dla Roberta Świebody 18 grudnia 2026",
+        title: "Audytor wewnętrzny ISO/IEC 42001",
+        meta: "PCC-CERT · kurs i zdany egzamin · 2026",
+        text: "ISO/IEC 42001 to międzynarodowa norma dla systemów zarządzania sztuczną inteligencją. Kurs przygotował mnie do audytów wewnętrznych w firmach, które korzystają z AI: od planu i oceny ryzyka, przez sprawdzenie dowodów, po raport z niezgodnościami.",
+      },
       {
         ...cert,
         alt: "Certyfikat ukończenia kursu AI_devs 4: Builders wystawiony dla Roberta Świebody, 1 października 2026",
@@ -100,6 +108,13 @@ const content = {
       ],
     },
     proofs: [
+      {
+        ...certIso,
+        alt: "Internal auditor certificate for artificial intelligence management systems according to ISO/IEC 42001:2023, issued by PCC-CERT to Robert Świeboda on 18 December 2026",
+        title: "ISO/IEC 42001 Internal Auditor",
+        meta: "PCC-CERT · course and exam passed · 2026",
+        text: "ISO/IEC 42001 is the international standard for AI management systems. The course prepared me to run internal audits at companies that use AI: from planning and risk assessment, through reviewing evidence, to a report on nonconformities.",
+      },
       {
         ...cert,
         alt: "AI_devs 4: Builders course completion certificate issued to Robert Świeboda, 1 October 2026",
