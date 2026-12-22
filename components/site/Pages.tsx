@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { ApprovalDemo } from "@/components/home/ApprovalDemo";
 import { Featured } from "@/components/home/Featured";
+import { Help } from "@/components/home/Help";
 import { Hero } from "@/components/home/Hero";
 import { About } from "@/components/home/Sections";
 import { SkillMap } from "@/components/home/SkillMap";
@@ -19,11 +20,12 @@ export function HomeView({ lang }: { lang: Lang }) {
   const all = getProjects(lang);
   const projects = all.map(({ slug, title, description, skills, meta }) => ({ slug, title, description, skills, status: meta.status }));
   // Wyróżnione realizacje (pole `featured`) pokazujemy osobno pod hero; pełna lista zostaje w mapie umiejętności.
-  const featured = all.filter((p) => p.featured).map(({ slug, title, description, meta }) => ({ slug, title, description, status: meta.status }));
+  const featured = all.filter((p) => p.featured).map(({ slug, title, description, meta }) => ({ slug, title, description, status: meta.status, scene: getCaseIntro(lang, slug)?.scene }));
   return (
     <>
       <Hero lang={lang} />
       <ApprovalDemo lang={lang} />
+      <Help lang={lang} />
       <Featured lang={lang} projects={featured} total={all.length} />
       <About lang={lang} />
       <SkillMap lang={lang} projects={projects} />

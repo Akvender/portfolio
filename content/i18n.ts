@@ -20,7 +20,7 @@ const pl = {
   meta: {
     title: "Agenci AI i automatyzacje dla firm",
     description:
-      "Robert Świeboda łączy systemy, z których firma już korzysta, i oddaje AI powtarzalną pracę. Ważne decyzje zostają po stronie ludzi. Łódź i zdalnie.",
+      "Robert Świeboda łączy AI z programami, których firma już używa, żeby przejęło powtarzalną pracę, a przy ważnych decyzjach pytało człowieka. Łódź i zdalnie.",
   },
   skipToContent: "Przejdź do treści",
   nav: {
@@ -38,8 +38,8 @@ const pl = {
   },
   rail: { label: "Kontakt i profile", contact: "Kontakt" },
   hero: {
-    primary: "Zobacz, co już działa",
-    secondary: "Porozmawiajmy o współpracy",
+    primary: "Zobacz projekty",
+    secondary: "Napisz do mnie",
     role: "Automatyzacje i integracje z AI",
     toolsLabel: "Technologie i integracje, z których korzystam",
     scroll: "Przewiń dalej",
@@ -60,20 +60,21 @@ const pl = {
   cert: { open: "pokaż certyfikat i szczegóły", see: "Zobacz certyfikat", close: "Zamknij", full: "Otwórz w pełnej rozdzielczości" },
   contact: {
     title: "Porozmawiajmy o współpracy.",
-    lead: "Masz proces do usprawnienia albo szukasz developera do zespołu? Napisz, co chcesz zrobić i z jakich systemów korzystasz. Ustalimy, czy mogę pomóc i jaki powinien być pierwszy krok.",
+    lead: "Opisz jedną rzecz, która zabiera w firmie za dużo czasu, i napisz, z jakich programów korzystacie. Odpowiem, czy mogę pomóc i od czego bym zaczął.",
     write: "Napisz wiadomość",
     copy: "Skopiuj adres",
     copied: "Skopiowano",
     team: [
-      { label: "Formy współpracy", value: "Realizacja projektu albo dołączenie do zespołu: umowa o pracę, umowa zlecenie lub B2B" },
-      { label: "Zakres", value: "Automatyzacje, integracje i aplikacje wspierające procesy w firmie" },
+      { label: "Jak zaczynamy", value: "Krótka rozmowa o tym, jak dziś wygląda praca. Potem decyzja, czy i co warto automatyzować" },
+      { label: "Współpraca", value: "Pojedynczy projekt albo budowa i dalsza opieka nad systemem" },
+      { label: "Zakres", value: "Automatyzacje, łączenie systemów, agenci AI i proste aplikacje dla firm" },
       { label: "Czego nie robię", value: "Samych stron i landing page'y, za którymi nie stoi żaden system" },
     ],
     topicsLabel: "Albo wybierz, o co chodzi:",
     topics: [
       { label: "Realizacja projektu", subject: "Realizacja projektu", hint: "Co chcesz usprawnić? Jakie systemy już działają i co ma się dziać automatycznie?" },
-      { label: "Dołączenie do zespołu", subject: "Dołączenie do zespołu", hint: "Jaka rola, jaki zespół i od kiedy?" },
       { label: "Pytanie o jeden z projektów", subject: "Pytanie o projekt", hint: "Który projekt i co chcesz o nim wiedzieć?" },
+      { label: "Dołączenie do zespołu", subject: "Dołączenie do zespołu", hint: "Jaka rola, jaki zespół i od kiedy?" },
     ],
   },
   contactForm: {
@@ -123,7 +124,7 @@ const en: UI = {
   meta: {
     title: "AI agents and automations for companies",
     description:
-      "Robert Świeboda connects the systems a company already uses and hands repetitive work over to AI. The important decisions stay with people. Łódź, Poland and remote.",
+      "Robert Świeboda connects AI to the programs a company already uses, so it takes over repetitive work and asks a person about important decisions. Łódź, Poland and remote.",
   },
   skipToContent: "Skip to content",
   nav: {
@@ -142,7 +143,7 @@ const en: UI = {
   rail: { label: "Contact and profiles", contact: "Contact" },
   hero: {
     primary: "See projects",
-    secondary: "Let's talk about working together",
+    secondary: "Write to me",
     role: "Automation and AI integrations",
     toolsLabel: "Technologies and integrations I work with",
     scroll: "Scroll down",
@@ -163,20 +164,21 @@ const en: UI = {
   cert: { open: "show certificate and details", see: "View certificate", close: "Close", full: "Open in full resolution" },
   contact: {
     title: "Let's talk about working together.",
-    lead: "Have a process to improve, or looking for a developer to join your team? Tell me what you want to do and which systems you use. We'll figure out whether I can help and what the first step should be.",
+    lead: "Describe one thing that takes too much time in your company and which programs you use. I'll tell you whether I can help and where I would start.",
     write: "Write a message",
     copy: "Copy address",
     copied: "Copied",
     team: [
-      { label: "How we can work", value: "Project delivery, or joining your team: employment, contract or B2B" },
-      { label: "Scope", value: "Automations, integrations and applications that support business processes" },
+      { label: "How we start", value: "A short talk about how the work looks today. Then a decision on whether and what to automate" },
+      { label: "Working together", value: "A single project, or building a system and looking after it" },
+      { label: "Scope", value: "Automations, connected systems, AI agents and simple applications for companies" },
       { label: "What I don't take on", value: "Standalone websites or landing pages with no system behind them" },
     ],
     topicsLabel: "Or pick what it's about:",
     topics: [
       { label: "Project delivery", subject: "Project delivery", hint: "What would you like to improve? Which systems are already in place and what should happen automatically?" },
-      { label: "Joining your team", subject: "Joining your team", hint: "What role, what team and from when?" },
       { label: "A question about one of the projects", subject: "Question about a project", hint: "Which project, and what would you like to know?" },
+      { label: "Joining your team", subject: "Joining your team", hint: "What role, what team and from when?" },
     ],
   },
   contactForm: {

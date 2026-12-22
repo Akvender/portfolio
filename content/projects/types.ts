@@ -103,6 +103,8 @@ export type Project = {
   skills: SkillId[];
   /** Wyróżniona realizacja: pokazywana szerzej na liście projektów. */
   featured: boolean;
+  /** Projekt poza listami; jego adres nadal działa. */
+  unlisted?: boolean;
   /** Prawdziwa okładka (zrzut, zdjęcie) pod public/. */
   cover?: string;
   coverAlt?: string;

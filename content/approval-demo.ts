@@ -4,9 +4,9 @@ import type { Lang } from "./i18n";
 export type Decision = "approve" | "limit" | "stop";
 
 const pl = {
-  title: "Agent przygotowuje. Człowiek decyduje.",
-  lead: "Tak wygląda praca, którą warto oddać AI. Agent czyta wiadomość, sprawdza dane i pisze odpowiedź. Gdy sprawa wykracza poza ustalone zasady, zatrzymuje się i pyta.",
-  prompt: "Teraz Ty podejmij decyzję.",
+  title: "Przykład: klient pyta o rabat",
+  lead: "Agent czyta wiadomość, sprawdza magazyn i dostawę, a potem przygotowuje odpowiedź. Sam może dać najwyżej 5% rabatu, więc przy 10% czeka na decyzję człowieka.",
+  prompt: "W tym przykładzie decydujesz Ty.",
   note: "Symulacja w przeglądarce, dane przykładowe. Nic nie jest wysyłane.",
   restart: "Zacznij od nowa",
   inbox: "Nowa wiadomość",
@@ -30,9 +30,9 @@ const pl = {
 export type ApprovalText = typeof pl;
 
 const en: ApprovalText = {
-  title: "The agent prepares. A person decides.",
-  lead: "This is the kind of work worth handing over to AI. The agent reads the message, checks the data and writes a reply. When something goes beyond the agreed rules, it stops and asks.",
-  prompt: "Now you make the call.",
+  title: "Example: a customer asks for a discount",
+  lead: "The agent reads the message, checks stock and delivery, then prepares a reply. It can give 5% at most on its own, so at 10% it waits for a person to decide.",
+  prompt: "In this example, you decide.",
   note: "Runs in your browser on sample data. Nothing is sent.",
   restart: "Start again",
   inbox: "New message",

@@ -12,7 +12,7 @@ export const mleczarnia: Project = {
   description: "We dwóch budujemy cyfrowy obieg zamówień: od karty w biurze po dokumenty w programie księgowym, bez przepisywania.",
   year: "2026",
   tags: ["Produkcja spożywcza", "Integracja ERP", "Aplikacja webowa"],
-  skills: ["erp", "node", "typescript", "postgres", "docker", "linux"],
+  skills: ["erp", "typescript", "postgres", "docker", "linux"],
   featured: true,
   meta: {
     client: "Mleczarnia, woj. łódzkie",

@@ -72,7 +72,7 @@ export function Contact({ lang, compact = false }: { lang: Lang; compact?: boole
 
   return (
     <section id="kontakt" className="scroll-mt-[72px] bg-ink text-text-on-dark">
-      <div className={`${container} ${sectionY} grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end lg:gap-20`}>
+      <div className={`${container} ${sectionY} grid gap-12 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-start lg:gap-20`}>
         <div className="min-w-0">
           <Reveal>
             <h2 className="mark-heading max-w-[18ch] font-display text-[clamp(34px,4.8vw,64px)] font-extrabold leading-[1.04] tracking-[-0.025em] text-balance">
@@ -105,7 +105,7 @@ export function Contact({ lang, compact = false }: { lang: Lang; compact?: boole
           </Reveal>
         </div>
 
-        <div>
+        <div className="lg:pt-4">
           <Reveal>
             <p className="text-[14px] font-semibold text-text-muted-on-dark">{t.topicsLabel}</p>
           </Reveal>

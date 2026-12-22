@@ -8,7 +8,7 @@ export const projekt03: Project = {
   description: "Zgłoszenie z reklamy samo trafia do bazy klientów, pacjent od razu dostaje SMS, a system reklamowy wie, kto został pacjentem.",
   year: "",
   tags: ["Integracje", "CRM"],
-  skills: ["crm", "meta", "smsapi", "mailerlite", "email", "n8n", "make", "api", "docker", "vps", "linux", "monitoring"],
+  skills: ["crm", "wordpress", "meta", "sms", "email", "n8n", "make", "api", "docker", "linux", "monitoring"],
   featured: true,
   meta: {
     client: "Klinika dentystyczna",
@@ -20,7 +20,7 @@ export const projekt03: Project = {
   metrics: [],
   architecture: {
     columns: [
-      { title: "Wejście", items: ["Formularze Meta", "Formularz na stronie"] },
+      { title: "Wejście", items: ["Formularze Meta", "Formularz na stronie (WordPress, PHP)"] },
       { title: "Automatyzacja", items: ["Workflowy n8n"] },
       { title: "Systemy", items: ["CRM", "System kliniki", "SMSAPI", "MailerLite / poczta", "Meta: informacja o pacjentach"] },
       { title: "Nadzór", items: ["Prometheus", "Grafana", "Alerty o błędach"] },
@@ -74,7 +74,7 @@ export const projekt03: Project = {
     },
     architecture: {
       columns: [
-        { title: "Input", items: ["Meta lead forms", "Website form"] },
+        { title: "Input", items: ["Meta lead forms", "Website form (WordPress, PHP)"] },
         { title: "Automation", items: ["n8n workflows"] },
         { title: "Systems", items: ["CRM", "Clinic system", "SMSAPI", "MailerLite / email", "Meta: patient feedback"] },
         { title: "Monitoring", items: ["Prometheus", "Grafana", "Error alerts"] },
