@@ -1,10 +1,14 @@
 import Link from "next/link";
+import { StageAxis } from "@/components/home/Visuals";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactLink } from "@/components/site/ContactLink";
+import { Icon, type IconName } from "@/components/site/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { type Lang, localePath } from "@/content/i18n";
 import { packages } from "@/content/packages";
 import { container, h2, sectionY } from "@/lib/ui";
+
+const PACKAGE_ICONS: IconName[] = ["tasks", "bolt", "server"];
 
 /** Trzy pakiety (środkowy wyróżniony), opieka i zasady rozliczeń. */
 export function Packages({ lang }: { lang: Lang }) {
@@ -16,15 +20,21 @@ export function Packages({ lang }: { lang: Lang }) {
           <h2 id="start-tytul" className={`${h2} mark-heading text-balance`}>{t.title}</h2>
           <p className="max-w-[56ch] text-[16px] leading-[155%] text-text-muted-on-dark">{t.lead}</p>
         </Reveal>
+        <Reveal>
+          <StageAxis lang={lang} />
+        </Reveal>
         <RevealGroup as="ul" className="grid gap-x-4 gap-y-7 lg:grid-cols-3">
-          {t.items.map((p) => {
+          {t.items.map((p, i) => {
             const main = Boolean(p.tag);
             const muted = main ? "text-text-muted" : "text-text-muted-on-dark";
             const line = main ? "border-border" : "border-border-on-dark";
             return (
               <RevealItem as="li" key={p.name} className={`relative flex flex-col rounded-xs border p-6 md:p-7 ${main ? "border-accent bg-white text-text-primary" : "border-border-on-dark bg-ink-soft"}`}>
                 <div>
-                  <h3 className="font-display text-[22px] font-bold leading-[1.2]">{p.name}</h3>
+                  <h3 className="flex items-center gap-3 font-display text-[22px] font-bold leading-[1.2]">
+                    <Icon name={PACKAGE_ICONS[i]} className={`size-6 shrink-0 ${main ? "text-accent-strong" : "text-accent"}`} />
+                    {p.name}
+                  </h3>
                   {p.tag && <span className="absolute -top-4 left-6 rounded-xs bg-accent px-2.5 py-1 text-[14px] font-semibold text-on-accent">{p.tag}</span>}
                 </div>
                 <p className={`mt-2 text-[15px] leading-[150%] lg:min-h-[45px] ${muted}`}>{p.forWhom}</p>

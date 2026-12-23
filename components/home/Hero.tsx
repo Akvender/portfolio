@@ -9,7 +9,7 @@ import { asset, container } from "@/lib/ui";
 
 /**
  * Hero = wizytówka na granacie: po lewej co robię i dwie akcje, po prawej karta-identyfikator
- * (portret + imię, rola, e-mail). Mieści się na pierwszym ekranie 1440×900.
+ * (portret + imię). Mieści się na pierwszym ekranie 1440×900.
  * Jedyny pomarańczowy przycisk na ekranie to główna akcja (otwiera okno kontaktu).
  * Wejście w czystym CSS (klasy .intro-*), bez czekania na hydrację (LCP).
  */
@@ -18,7 +18,7 @@ export function Hero({ lang }: { lang: Lang }) {
   const t = ui[lang].hero;
   const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
   const hasPhoto = !hero.photo.includes("placeholder");
-  const portrait = "aspect-[4/3] w-full md:aspect-[4/5] md:max-h-[36svh]";
+  const portrait = "aspect-[4/3] w-full md:aspect-[4/5] md:max-h-[46svh]";
 
   return (
     <section className="flex min-h-[100svh] flex-col overflow-x-clip bg-ink pt-[72px] text-text-on-dark">
@@ -53,8 +53,8 @@ export function Hero({ lang }: { lang: Lang }) {
           <p className="intro-up text-[14px] text-text-muted-on-dark" style={d(320)}>{hero.note}</p>
         </div>
 
-        <figure className="intro-clip mx-auto w-full max-w-[440px] lg:mx-0 lg:justify-self-end" style={d(220)}>
-          <div className="overflow-hidden rounded-xs border border-border-on-dark bg-ink-soft shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
+        <figure className="relative mx-auto w-full max-w-[440px] lg:mx-0 lg:justify-self-end">
+          <div style={d(220)} className="intro-clip overflow-hidden rounded-xs border border-border-on-dark bg-ink-soft shadow-[0_40px_80px_-40px_rgba(0,0,0,0.7)]">
             {hasPhoto ? (
               <div className="relative isolate bg-ink-soft">
                 <Image
@@ -78,18 +78,7 @@ export function Hero({ lang }: { lang: Lang }) {
                 RŚ
               </div>
             )}
-            <figcaption className="flex flex-col gap-4 p-6">
-              <div>
-                <p className="font-display text-[24px] font-extrabold leading-tight tracking-[-0.02em]">{site.name}</p>
-                <p className="mt-1 text-[15px] text-text-muted-on-dark">{t.role}</p>
-              </div>
-              <a
-                href={`mailto:${site.email}`}
-                className="-mb-2 inline-flex min-h-[44px] items-center border-t border-border-on-dark pt-2 text-[15px] text-text-muted-on-dark transition-colors hover:text-accent"
-              >
-                {site.email}
-              </a>
-            </figcaption>
+            <figcaption className="px-6 pb-6 pt-4 font-display text-[24px] font-extrabold leading-tight tracking-[-0.02em]">{site.name}</figcaption>
           </div>
         </figure>
       </div>

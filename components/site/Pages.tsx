@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { ApprovalDemo } from "@/components/home/ApprovalDemo";
+import { Calculator } from "@/components/home/Calculator";
 import { Faq } from "@/components/home/Faq";
 import { Featured } from "@/components/home/Featured";
 import { Help } from "@/components/home/Help";
@@ -7,7 +8,9 @@ import { Hero } from "@/components/home/Hero";
 import { Risk } from "@/components/home/Offer";
 import { Packages } from "@/components/home/Packages";
 import { About } from "@/components/home/Sections";
+import { TrustBar } from "@/components/home/Visuals";
 import { Architecture } from "@/components/case/Architecture";
+import { CaseShot } from "@/components/case/CaseShot";
 import { CaseVideo } from "@/components/case/CaseVideo";
 import { CaseBrief, CaseHero, CaseMetaList, CaseSections, NextProject } from "@/components/case/Sections";
 import { Contact } from "@/components/site/Contact";
@@ -30,9 +33,11 @@ export function HomeView({ lang }: { lang: Lang }) {
       <Featured lang={lang} projects={featured} others={others} />
       <Risk lang={lang} />
       <ApprovalDemo lang={lang} />
+      <Calculator lang={lang} />
       <Packages lang={lang} />
       <About lang={lang} />
       <Faq lang={lang} />
+      <TrustBar lang={lang} />
       <Contact lang={lang} />
     </>
   );
@@ -56,6 +61,7 @@ export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {
       <CaseHero project={project} intro={intro} lang={lang} />
       <CaseBrief intro={intro} lang={lang} />
       {project.video && <CaseVideo data={project.video} title={ui[lang].case.flowCaption} />}
+      <CaseShot slug={slug} lang={lang} />
       <CaseSections sections={project.sections} lang={lang} />
       {project.architecture && (
         <Architecture data={project.architecture} title={ui[lang].case.architecture} infraLabel={ui[lang].case.infra}>

@@ -3,10 +3,10 @@ import type { Lang } from "./i18n";
 /** Pasek dowodów i „Jak ograniczam ryzyko”. Tylko fakty z opisanych projektów i certyfikatów. */
 const pl = {
   proofs: [
-    { value: "2000+ zgłoszeń", label: "Od sierpnia 2026 obsłużył system dla kliniki, który zbudowałem i utrzymuję", href: "/projekty/formularze-crm-powiadomienia/" },
-    { value: "5000+ rozmów", label: "Zamienionych w tekst w 3 miesiące dla call center z branży OZE", href: "/projekty/call-center-analiza-rozmow/" },
-    { value: "227 sklepów, 14 tras", label: "Cyfrowy obieg zamówień dla mleczarni, w budowie", href: "/projekty/mleczarnia-automatyzacja-zamowien/" },
-    { value: "ISO/IEC 42001", label: "Zdany egzamin na audytora wewnętrznego systemów zarządzania AI", href: "/#certyfikaty" },
+    { value: "2000+ zgłoszeń", label: "System dla kliniki, od sierpnia 2026", href: "/projekty/formularze-crm-powiadomienia/" },
+    { value: "5000+ rozmów", label: "Zamienionych w tekst dla call center", href: "/projekty/call-center-analiza-rozmow/" },
+    { value: "227 sklepów, 14 tras", label: "System dla mleczarni, w budowie", href: "/projekty/mleczarnia-automatyzacja-zamowien/" },
+    { value: "ISO/IEC 42001", label: "Audytor wewnętrzny, zdany egzamin", href: "/#certyfikaty" },
   ],
   risk: {
     title: "Jak ograniczam ryzyko",
@@ -25,10 +25,10 @@ export type Offer = typeof pl;
 
 const en: Offer = {
   proofs: [
-    { value: "2,000+ leads", label: "Handled since August 2026 by a clinic's system I built and maintain", href: "/projekty/formularze-crm-powiadomienia/" },
-    { value: "5,000+ calls", label: "Turned into text in 3 months for a renewable-energy call center", href: "/projekty/call-center-analiza-rozmow/" },
-    { value: "227 shops, 14 routes", label: "A digital order flow for a dairy, in development", href: "/projekty/mleczarnia-automatyzacja-zamowien/" },
-    { value: "ISO/IEC 42001", label: "Passed the internal auditor exam for AI management systems", href: "/#certyfikaty" },
+    { value: "2,000+ leads", label: "A clinic's system, since August 2026", href: "/projekty/formularze-crm-powiadomienia/" },
+    { value: "5,000+ calls", label: "Turned into text for a call center", href: "/projekty/call-center-analiza-rozmow/" },
+    { value: "227 shops, 14 routes", label: "A dairy's system, in development", href: "/projekty/mleczarnia-automatyzacja-zamowien/" },
+    { value: "ISO/IEC 42001", label: "Internal auditor, exam passed", href: "/#certyfikaty" },
   ],
   risk: {
     title: "How I limit the risk",
