@@ -99,7 +99,7 @@ export function Nav({ lang }: { lang: Lang }) {
         <Link
           href={localePath(lang, "/")}
           aria-label={`${site.name}, ${t.home}`}
-          className="flex items-stretch gap-2.5 text-text-on-dark"
+          className="flex items-stretch gap-2.5 py-1.5 text-text-on-dark"
           onClick={() => setOpen(false)}
         >
           <span aria-hidden="true" className="w-[3px] bg-accent" />

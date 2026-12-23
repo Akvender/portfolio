@@ -57,7 +57,14 @@ export function ApprovalDemo({ lang }: { lang: Lang }) {
           </div>
 
           <div className="p-5 md:p-6">
-            <p className="mb-4 text-[14px] font-semibold text-text-muted-on-dark">{t.log}</p>
+            <div className="mb-2 flex min-h-[44px] items-center justify-between gap-4">
+              <p className="text-[14px] font-semibold text-text-muted-on-dark">{t.log}</p>
+              {!waiting && (
+                <button type="button" onClick={() => setPlayed(total)} className="inline-flex min-h-[44px] cursor-pointer items-center text-[14px] font-semibold text-text-muted-on-dark underline underline-offset-4 transition-colors hover:text-accent">
+                  {t.skip}
+                </button>
+              )}
+            </div>
             {/* Wszystkie kroki są w układzie od początku, żeby karta nie zmieniała wysokości. */}
             <ol aria-live="polite" className="flex flex-col gap-3">
               {t.steps.map((step, i) => {

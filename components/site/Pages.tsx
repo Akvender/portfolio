@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { ApprovalDemo } from "@/components/home/ApprovalDemo";
+import { Faq } from "@/components/home/Faq";
 import { Featured } from "@/components/home/Featured";
 import { Help } from "@/components/home/Help";
 import { Hero } from "@/components/home/Hero";
-import { Risk, Start } from "@/components/home/Offer";
+import { Risk } from "@/components/home/Offer";
+import { Packages } from "@/components/home/Packages";
 import { About } from "@/components/home/Sections";
 import { Architecture } from "@/components/case/Architecture";
 import { CaseVideo } from "@/components/case/CaseVideo";
@@ -28,8 +30,9 @@ export function HomeView({ lang }: { lang: Lang }) {
       <Featured lang={lang} projects={featured} others={others} />
       <Risk lang={lang} />
       <ApprovalDemo lang={lang} />
-      <Start lang={lang} />
+      <Packages lang={lang} />
       <About lang={lang} />
+      <Faq lang={lang} />
       <Contact lang={lang} />
     </>
   );

@@ -6,6 +6,8 @@ export const site = {
   /** Pełny adres strony (sitemap, Open Graph). Ustaw NEXT_PUBLIC_SITE_URL przy buildzie. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://akvender.github.io",
   email: "robert.swieboda.dev@gmail.com",
+  /** Adres, na który formularz wysyła wiadomość (np. webhook). Pusty = formularz otwiera pocztę odwiedzającego. */
+  contactEndpoint: process.env.NEXT_PUBLIC_CONTACT_ENDPOINT ?? "",
   github: "https://github.com/Akvender",
   /** Kod konta GoatCounter (np. „robertswieboda” z robertswieboda.goatcounter.com); pusty = licznik wyłączony. */
   goatcounter: "",
@@ -81,7 +83,7 @@ const content = {
   en: {
     hero: {
       eyebrow: "Automation and AI agents for companies · Łódź, Poland and remote",
-      note: "The first talk is free. I reply within 3 working days.",
+      note: "The first call is free. I reply within 3 working days.",
       title: "I automate leads, orders and repeated questions. The decisions stay with people.",
       lead: "I connect AI to the programs your company already uses, such as email, the customer database or the order system. We start with one process that takes the most time today.",
       photo,
@@ -92,7 +94,7 @@ const content = {
       photoAlt: "Robert Świeboda in a black shirt on a dark background",
       title: "Who is behind this",
       paragraphs: [
-        "I run a project from the first talk to everyday care: I agree the scope with the client, connect the systems and make sure they keep working after launch. I work from Łódź, Poland and remotely.",
+        "I run a project from the first call to everyday care: I agree the scope with the client, connect the systems and make sure they keep working after launch. I work from Łódź, Poland and remotely.",
         "I spent over a year building a call transcription and analysis system for a call center. Since July 2026 I have worked at a marketing agency and run my own projects. I have worked commercially since 2025 and study computer science at Lodz University of Technology.",
         "I work with AI agents every day: they write the code, while I set the requirements, look after the tests and decide what goes into use.",
       ],

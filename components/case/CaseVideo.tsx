@@ -14,7 +14,7 @@ export function CaseVideo({ data, title }: { data: CaseVideoData; title: string 
         <Reveal>
           <h2 className={`${h2} mark-heading text-balance`}>{title}</h2>
         </Reveal>
-        <Reveal>
+        <Reveal className="max-w-[880px]">
           <video
             className="aspect-video w-full rounded-xs border border-border bg-ink"
             controls
@@ -26,6 +26,7 @@ export function CaseVideo({ data, title }: { data: CaseVideoData; title: string 
             <source src={asset(`${data.src}.webm`)} type="video/webm" />
             <source src={asset(`${data.src}.mp4`)} type="video/mp4" />
           </video>
+          <p className="mt-4 max-w-[72ch] text-[15px] leading-[155%] text-text-muted">{data.label}</p>
         </Reveal>
       </div>
     </section>

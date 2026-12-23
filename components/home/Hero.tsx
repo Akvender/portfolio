@@ -22,11 +22,11 @@ export function Hero({ lang }: { lang: Lang }) {
 
   return (
     <section className="flex min-h-[100svh] flex-col overflow-x-clip bg-ink pt-[72px] text-text-on-dark">
-      <div className={`${container} grid flex-1 items-center gap-10 py-8 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20`}>
-        <div className="flex flex-col gap-5">
+      <div className={`${container} grid flex-1 items-center gap-10 py-8 [@media(max-height:760px)]:lg:py-4 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-20`}>
+        <div className="flex flex-col gap-5 [@media(max-height:760px)]:lg:gap-3.5">
           <p className="intro-up text-[15px] font-semibold text-accent">{hero.eyebrow}</p>
           <h1
-            className="intro-up max-w-[27ch] font-display text-[clamp(32px,3.2vw,46px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-balance"
+            className="intro-up max-w-[27ch] font-display text-[clamp(32px,3.2vw,46px)] font-extrabold leading-[1.05] [@media(max-height:760px)]:lg:text-[40px] tracking-[-0.03em] text-balance"
             style={d(60)}
           >
             {hero.title}
@@ -94,7 +94,7 @@ export function Hero({ lang }: { lang: Lang }) {
         </figure>
       </div>
 
-      <div className={`${container} intro-up pb-4`} style={d(380)}>
+      <div className={`${container} intro-up pb-4 [@media(max-height:760px)]:lg:pb-0`} style={d(380)}>
         <ProofBar lang={lang} />
       </div>
     </section>
