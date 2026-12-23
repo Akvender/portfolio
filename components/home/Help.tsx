@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ProcessFlow } from "@/components/home/Visuals";
 import { Arrow } from "@/components/site/Arrow";
 import { ContactLink } from "@/components/site/ContactLink";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
@@ -21,6 +22,7 @@ export function Help({ lang }: { lang: Lang }) {
             <RevealItem as="li" key={item.project} className="group relative flex flex-col border-t-2 border-ink pt-6">
               <h3 className="text-balance font-display text-[clamp(22px,2.2vw,28px)] font-bold leading-[1.2]">{item.task}</h3>
               <p className="mt-4 max-w-[54ch] text-[17px] leading-[160%] text-text-muted">{item.answer}</p>
+              <ProcessFlow project={item.project} lang={lang} />
               <Link
                 href={localePath(lang, `/projekty/${item.project}/`)}
                 className="mt-4 inline-flex min-h-[44px] w-fit items-center gap-2 text-[15px] font-semibold underline decoration-ink/30 underline-offset-4 transition-colors hover:decoration-ink"
