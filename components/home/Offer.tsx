@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Arrow } from "@/components/site/Arrow";
-import { ContactLink } from "@/components/site/ContactLink";
 import { Icon, type IconName } from "@/components/site/Icon";
 import { Reveal, RevealGroup, RevealItem } from "@/components/site/Reveal";
 import { type Lang, localePath } from "@/content/i18n";
@@ -57,39 +56,6 @@ export function Risk({ lang }: { lang: Lang }) {
             {t.iso.link}
             <Arrow dir="down" className="transition-transform duration-200 group-hover:translate-y-0.5" />
           </Link>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/** Trzy etapy współpracy z zakresem i wynikiem. */
-export function Start({ lang }: { lang: Lang }) {
-  const t = offer[lang].start;
-  return (
-    <section id="start" aria-labelledby="start-tytul" className="scroll-mt-[72px] bg-ink text-text-on-dark">
-      <div className={`${container} ${sectionY} flex flex-col gap-12`}>
-        <Reveal className="grid gap-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-          <h2 id="start-tytul" className={`${h2} mark-heading text-balance`}>{t.title}</h2>
-          <p className="max-w-[52ch] text-[16px] leading-[155%] text-text-muted-on-dark">{t.lead}</p>
-        </Reveal>
-        <RevealGroup as="ol" className="grid gap-4 lg:grid-cols-3">
-          {t.steps.map((s, i) => (
-            <RevealItem as="li" key={s.title} className="flex flex-col rounded-xs border border-border-on-dark bg-ink-soft p-6 md:p-7">
-              <span aria-hidden="true" className="grid size-8 place-items-center rounded-xs bg-accent font-display text-[16px] font-extrabold text-on-accent">{i + 1}</span>
-              <h3 className="mt-5 font-display text-[24px] font-bold leading-[1.2]">{s.title}</h3>
-              <p className="mb-6 mt-4 text-[16px] leading-[160%] text-text-muted-on-dark">{s.text}</p>
-              <div className="mt-auto border-t border-border-on-dark pt-4">
-                <p className="text-[14px] font-semibold text-text-muted-on-dark">{t.resultLabel}</p>
-                <p className="mt-1 text-[16px] leading-[150%]">{s.result}</p>
-              </div>
-            </RevealItem>
-          ))}
-        </RevealGroup>
-        <Reveal>
-          <ContactLink href={localePath(lang, "/#kontakt")} topic={0} className="inline-flex min-h-[52px] items-center rounded-xs bg-accent px-6 text-[16px] font-semibold text-on-accent transition-colors hover:bg-[#ff8a3d]">
-            {t.cta}
-          </ContactLink>
         </Reveal>
       </div>
     </section>

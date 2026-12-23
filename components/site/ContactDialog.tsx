@@ -7,6 +7,9 @@ import { type Lang, ui } from "@/content/i18n";
 import { site } from "@/content/site";
 
 const OPEN_EVENT = "contact-open";
+const SEND_TIMEOUT_MS = 15000;
+/** Formularz wysyła wiadomość sam tylko wtedy, gdy przy buildzie podano adres usługi. */
+const canSend = site.contactEndpoint !== "";
 
 /** Otwiera okno kontaktu. Zwraca false, gdy okna nie ma na stronie (wtedy link działa normalnie). */
 export function openContact(topic?: number) {
@@ -27,24 +30,28 @@ const mailto = (subject: string, body: string) =>
 
 /**
  * Okno „Napisz do mnie”: temat, kilka zdań i gotowy e-mail w programie pocztowym.
- * Bez serwera: wiadomość otwiera się w poczcie odwiedzającego, a gdyby się nie otworzyła,
- * można ją skopiować razem z adresem. Natywny <dialog> daje Esc, pułapkę fokusu i tło.
+ * Z adresem usługi (`site.contactEndpoint`) wysyła wiadomość i potwierdza wysyłkę; bez niego otwiera
+ * pocztę odwiedzającego. Gdy coś się nie uda, wiadomość można skopiować razem z adresem. Natywny <dialog> daje Esc, pułapkę fokusu i tło.
  */
 export function ContactDialog({ lang }: { lang: Lang }) {
   const t = ui[lang].contact;
   const f = ui[lang].contactForm;
   const ref = useRef<HTMLDialogElement>(null);
   const messageRef = useRef<HTMLTextAreaElement>(null);
+  const replyRef = useRef<HTMLInputElement>(null);
   const readyRef = useRef<HTMLHeadingElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
   const [topic, setTopic] = useState(0);
   const [name, setName] = useState("");
   const [message, setMessage] = useState("");
   const [programs, setPrograms] = useState("");
-  const [error, setError] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [reply, setReply] = useState("");
+  const [trap, setTrap] = useState("");
+  const [error, setError] = useState<"message" | "reply" | null>(null);
+  const [status, setStatus] = useState<"form" | "sending" | "sent" | "failed" | "mail">("form");
+  const ready = status === "sent" || status === "failed" || status === "mail";
   const [copied, setCopied] = useState<"message" | "email" | null>(null);
-  const ids = { title: useId(), message: useId(), name: useId(), programs: useId(), error: useId() };
+  const ids = { title: useId(), message: useId(), name: useId(), programs: useId(), reply: useId(), replyError: useId(), error: useId() };
 
   const subject = `${t.topics[topic].subject}${name.trim() ? ` · ${name.trim()}` : ""}`;
   // Pytanie o programy dotyczy tylko realizacji projektu (pierwszy temat).
@@ -57,8 +64,8 @@ export function ContactDialog({ lang }: { lang: Lang }) {
     const onOpen = (e: Event) => {
       const detail = (e as CustomEvent<number | null>).detail;
       if (detail !== null) setTopic(detail);
-      setReady(false);
-      setError(false);
+      setStatus("form");
+      setError(null);
       // Zapamiętaj przycisk, który otworzył okno: po zamknięciu wraca na niego fokus.
       openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       dialog.showModal();
@@ -93,15 +100,40 @@ export function ContactDialog({ lang }: { lang: Lang }) {
     }
   };
 
-  const submit = (e: React.FormEvent) => {
+  const openMail = () => {
+    window.location.href = mailto(subject, body);
+    setStatus("mail");
+  };
+
+  const hasMessage = () => {
+    if (message.trim()) return true;
+    setError("message");
+    messageRef.current?.focus();
+    return false;
+  };
+
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!message.trim()) {
-      setError(true);
-      messageRef.current?.focus();
+    if (status === "sending" || !hasMessage()) return;
+    if (!canSend) return openMail();
+    if (!reply.trim()) {
+      setError("reply");
+      replyRef.current?.focus();
       return;
     }
-    window.location.href = mailto(subject, body);
-    setReady(true);
+    setStatus("sending");
+    try {
+      // Zwykły formularz (bez JSON), żeby przeglądarka nie wymagała zapytania wstępnego CORS.
+      const data = new URLSearchParams({ subject, message: body, contact: reply.trim(), name: name.trim(), lang, website: trap });
+      const res = await fetch(site.contactEndpoint, { method: "POST", body: data, signal: AbortSignal.timeout(SEND_TIMEOUT_MS) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setStatus("sent");
+      setMessage("");
+      setPrograms("");
+    } catch (err) {
+      console.error("Formularz kontaktowy: wysyłka nie powiodła się", err);
+      setStatus("failed");
+    }
   };
 
   // Po przygotowaniu wiadomości fokus na nagłówku stanu (przycisk wysyłki znika z widoku).
@@ -124,7 +156,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
       <div className="flex min-h-full flex-col gap-8 px-6 py-6 sm:px-10 sm:py-8">
         <div className="flex items-start justify-between gap-6">
           <h2 id={ids.title} ref={readyRef} tabIndex={-1} className="focus:outline-none font-display text-[clamp(28px,4vw,40px)] font-extrabold leading-[1.05] tracking-[-0.025em]">
-            {ready ? f.readyTitle : f.title}
+            {status === "sent" ? f.sentTitle : status === "failed" ? f.failedTitle : status === "mail" ? f.readyTitle : f.title}
           </h2>
           <button
             type="button"
@@ -136,9 +168,11 @@ export function ContactDialog({ lang }: { lang: Lang }) {
           </button>
         </div>
 
-        {ready ? (
+        {status === "sent" ? (
+          <p className="text-[17px] leading-[160%] text-text-muted-on-dark">{f.sentText}</p>
+        ) : ready ? (
           <div className="flex flex-col gap-6">
-            <p className="text-[17px] leading-[160%] text-text-muted-on-dark">{f.readyText}</p>
+            <p className="text-[17px] leading-[160%] text-text-muted-on-dark">{status === "failed" ? f.failedText : f.readyText}</p>
             <p className="font-mono text-[15px] text-text-on-dark select-all">{site.email}</p>
             <div className="rounded-xs border border-border-on-dark bg-ink-strong p-4 text-[15px] leading-[160%]">
               <p className="font-semibold">{subject}</p>
@@ -156,7 +190,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
               <button
                 type="button"
                 onClick={() => {
-                  setReady(false);
+                  setStatus("form");
                   requestAnimationFrame(() => messageRef.current?.focus());
                 }}
                 className="inline-flex min-h-[52px] cursor-pointer items-center rounded-xs border border-border-on-dark px-6 text-[16px] font-semibold transition-colors hover:border-text-muted-on-dark"
@@ -167,7 +201,7 @@ export function ContactDialog({ lang }: { lang: Lang }) {
           </div>
         ) : (
           <form onSubmit={submit} noValidate className="flex flex-col gap-7">
-            <p className="-mt-3 text-[17px] leading-[160%] text-text-muted-on-dark">{f.lead}</p>
+            <p className="-mt-3 text-[17px] leading-[160%] text-text-muted-on-dark">{canSend ? f.leadSend : f.lead}</p>
 
             <fieldset className="flex flex-col gap-3">
               <legend className="mb-3 text-[14px] font-semibold">{f.topic}</legend>
@@ -195,14 +229,14 @@ export function ContactDialog({ lang }: { lang: Lang }) {
                 value={message}
                 onChange={(e) => {
                   setMessage(e.target.value);
-                  if (error) setError(false);
+                  if (error === "message") setError(null);
                 }}
                 placeholder={t.topics[topic].hint}
-                aria-invalid={error}
-                aria-describedby={error ? ids.error : undefined}
+                aria-invalid={error === "message"}
+                aria-describedby={error === "message" ? ids.error : undefined}
                 className={`${field} min-h-[120px] resize-y leading-[150%]`}
               />
-              {error && (
+              {error === "message" && (
                 <p id={ids.error} className="text-[14px] font-semibold text-accent">
                   {f.empty}
                 </p>
@@ -218,6 +252,36 @@ export function ContactDialog({ lang }: { lang: Lang }) {
               </div>
             )}
 
+            {canSend && (
+              <div className="flex flex-col gap-2">
+                <label htmlFor={ids.reply} className="text-[14px] font-semibold">
+                  {f.contact}
+                </label>
+                <input
+                  ref={replyRef}
+                  id={ids.reply}
+                  type="text"
+                  autoComplete="email"
+                  value={reply}
+                  onChange={(e) => {
+                    setReply(e.target.value);
+                    if (error === "reply") setError(null);
+                  }}
+                  aria-required="true"
+                  aria-invalid={error === "reply"}
+                  aria-describedby={error === "reply" ? ids.replyError : undefined}
+                  className={field}
+                />
+                {error === "reply" && (
+                  <p id={ids.replyError} className="text-[14px] font-semibold text-accent">
+                    {f.contactEmpty}
+                  </p>
+                )}
+                {/* Pułapka na boty: człowiek tego pola nie widzi. */}
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" value={trap} onChange={(e) => setTrap(e.target.value)} className="absolute -left-[9999px] size-px opacity-0" />
+              </div>
+            )}
+
             <div className="flex flex-col gap-2">
               <label htmlFor={ids.name} className="text-[14px] font-semibold">
                 {f.name}
@@ -227,11 +291,20 @@ export function ContactDialog({ lang }: { lang: Lang }) {
 
             <button
               type="submit"
-              className="group inline-flex min-h-[56px] cursor-pointer items-center justify-center gap-3 self-start rounded-xs bg-accent px-7 text-[16px] font-semibold text-on-accent transition-[background-color,transform] duration-200 hover:bg-[#ff8a3d] active:scale-[0.98]"
+              disabled={status === "sending"}
+              className="group inline-flex min-h-[56px] cursor-pointer items-center justify-center gap-3 self-start rounded-xs bg-accent px-7 text-[16px] font-semibold text-on-accent transition-[background-color,transform] duration-200 hover:bg-[#ff8a3d] active:scale-[0.98] disabled:cursor-default disabled:opacity-60"
             >
-              {f.submit}
+              {status === "sending" ? f.sending : canSend ? f.send : f.submit}
               <Arrow className="transition-transform duration-200 group-hover:translate-x-1" />
             </button>
+            <p className="-mt-2 text-[14px] leading-[155%] text-text-muted-on-dark">
+              {canSend ? `${f.privacySend} ${site.email}` : f.privacyMail}
+            </p>
+            {canSend && (
+              <button type="button" onClick={() => hasMessage() && openMail()} className="-mt-4 inline-flex min-h-[44px] cursor-pointer items-center self-start text-[15px] font-semibold underline underline-offset-4 transition-colors hover:text-accent">
+                {f.mailInstead}
+              </button>
+            )}
           </form>
         )}
 
