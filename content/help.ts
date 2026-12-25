@@ -10,22 +10,22 @@ const pl: Help = {
   items: [
     {
       task: "Zgłoszenia ze strony i z reklam",
-      answer: "Formularze z reklam i strony trafiają do jednej bazy klientów. Klient od razu dostaje potwierdzenie, zespół powiadomienie, a system reklamowy informację, które kontakty zostały klientami.",
+      answer: "Wszystkie zgłoszenia trafiają w jedno miejsce, niezależnie od tego, skąd przyszły. System reklamowy dowiaduje się też, które kontakty zostały klientami.",
       project: "formularze-crm-powiadomienia", link: "Zobacz projekt dla kliniki dentystycznej",
     },
     {
-      task: "Zamówienia przepisywane ręcznie",
-      answer: "Zamówienie wpisuje się raz, a potem samo przechodzi na produkcję i do programu księgowego, bez kartek, skanów i przepisywania. Taki system budujemy teraz dla mleczarni.",
+      task: "Zamówienia z telefonu i kartek",
+      answer: "Jedno zamówienie nie musi być przepisywane na każdym etapie. Taki system budujemy teraz dla mleczarni.",
       project: "mleczarnia-automatyzacja-zamowien", link: "Zobacz projekt dla mleczarni",
     },
     {
       task: "Powtarzające się pytania klientów",
-      answer: "Asystent AI odpowiada na podstawie regulaminu i danych firmy: cen, zasad i rezerwacji. Gdy nie zna odpowiedzi albo klient chce coś zmienić, kieruje do człowieka.",
+      answer: "Asystent AI odpowiada na podstawie danych firmy. Gdy nie zna odpowiedzi, kieruje do człowieka.",
       project: "agent-obslugi-klienta", link: "Zobacz projekt asystenta",
     },
     {
-      task: "Nagrania rozmów",
-      answer: "AI zamienia nagrania w tekst i wybiera z nich najważniejsze informacje. Wyniki trafiają do jednej bazy, więc nie trzeba odsłuchiwać każdej rozmowy.",
+      task: "Rozmowy telefoniczne z klientami",
+      answer: "Rozmowy z klientami to cenne informacje, ale rzadko jest czas, żeby odsłuchać wszystkie.",
       project: "call-center-analiza-rozmow", link: "Zobacz projekt dla call center",
     },
   ],
@@ -40,22 +40,22 @@ const en: Help = {
   items: [
     {
       task: "Leads from the website and ads",
-      answer: "Ad and website forms feed one customer database. The customer gets a confirmation right away, the team gets a notification, and the ad platform learns which leads became customers.",
+      answer: "All leads land in one place, wherever they came from. The ad platform also learns which leads became customers.",
       project: "formularze-crm-powiadomienia", link: "See the dental clinic project",
     },
     {
-      task: "Orders copied by hand",
-      answer: "An order is entered once, then moves to production and the accounting program on its own, with no paper, scans or retyping. We are building a system like this for a dairy now.",
+      task: "Orders taken by phone and on paper",
+      answer: "One order doesn't have to be retyped at every stage. We are building a system like this for a dairy now.",
       project: "mleczarnia-automatyzacja-zamowien", link: "See the dairy project",
     },
     {
       task: "Repeated customer questions",
-      answer: "An AI assistant answers from the company's policies and data: prices, rules and bookings. When it doesn't know the answer or the customer wants to change something, it points to a person.",
+      answer: "The AI assistant answers from the company's data. When it doesn't know the answer, it points to a person.",
       project: "agent-obslugi-klienta", link: "See the assistant project",
     },
     {
-      task: "Call recordings",
-      answer: "AI turns recordings into text and picks out the most important information. The results go to one database, so nobody has to listen to every call.",
+      task: "Phone calls with customers",
+      answer: "Customer calls hold valuable information, but there is rarely time to listen to all of them.",
       project: "call-center-analiza-rozmow", link: "See the call center project",
     },
   ],

@@ -4,27 +4,25 @@ import type { Lang } from "@/content/i18n";
 import { visuals } from "@/content/visuals";
 import { container } from "@/lib/ui";
 
-/** Schemat „przed / po” przy procesie: pionowy na telefonie, poziomy od lg. Kroki są zwykłą listą. */
+/** Proces bez systemu i z systemem, krok po kroku. Kroki są zwykłą listą. */
 export function ProcessFlow({ project, lang }: { project: string; lang: Lang }) {
   const t = visuals[lang];
   const flow = t.flows[project];
   if (!flow) return null;
   return (
-    <div className="mt-5 rounded-xs bg-paper p-5">
-      <p className="text-[15px] leading-[150%] text-text-muted">
-        <span className="mr-2 font-semibold text-text-primary">{t.flowBefore}</span>
-        {flow.before}
-      </p>
-      <div className="mt-4 border-t border-border pt-4">
-        <p className="text-[15px] font-semibold">{t.flowAfter}</p>
-        <ol className="mt-3 flex flex-col lg:flex-row">
+    <div className="mt-5 rounded-xs bg-paper p-5 md:p-6">
+      <p className="text-[14px] font-semibold text-text-muted">{t.flowBefore}</p>
+      <p className="mt-1 max-w-[54ch] text-[16px] leading-[150%] text-text-muted">{flow.before}</p>
+      <div className="mt-5 border-t border-border pt-5">
+        <p className="text-[14px] font-semibold text-accent-strong">{t.flowAfter}</p>
+        <ol className="mt-3 flex flex-col">
           {flow.steps.map((s, i) => (
-            <li key={s.text} className="relative flex flex-1 items-center gap-3 pb-4 last:pb-0 lg:flex-col lg:items-start lg:gap-2.5 lg:pb-0 lg:pr-3">
-              {i < flow.steps.length - 1 && <span aria-hidden="true" className="absolute left-5 top-10 h-[calc(100%-40px)] w-0.5 bg-accent lg:left-10 lg:top-[19px] lg:h-0.5 lg:w-[calc(100%-40px)]" />}
+            <li key={s.text} className="relative flex items-center gap-4 pb-4 last:pb-0">
+              {i < flow.steps.length - 1 && <span aria-hidden="true" className="absolute left-[19px] top-10 h-[calc(100%-40px)] w-0.5 bg-accent" />}
               <span aria-hidden="true" className="relative grid size-10 shrink-0 place-items-center rounded-xs bg-ink text-accent">
                 <Icon name={s.icon} className="size-5" />
               </span>
-              <span className="text-[14px] font-semibold leading-[135%]">{s.text}</span>
+              <span className="text-[16px] font-semibold leading-[135%]">{s.text}</span>
             </li>
           ))}
         </ol>
