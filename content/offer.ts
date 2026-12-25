@@ -6,7 +6,7 @@ const pl = {
     { value: "2000+ zgłoszeń", label: "System dla kliniki, od sierpnia 2026", href: "/projekty/formularze-crm-powiadomienia/" },
     { value: "5000+ rozmów", label: "Zamienionych w tekst dla call center", href: "/projekty/call-center-analiza-rozmow/" },
     { value: "227 sklepów, 14 tras", label: "System dla mleczarni, w budowie", href: "/projekty/mleczarnia-automatyzacja-zamowien/" },
-    { value: "ISO/IEC 42001", label: "Audytor wewnętrzny, zdany egzamin", href: "/#certyfikaty" },
+    { value: "ISO/IEC 42001", label: "Certyfikowany audytor wewnętrzny", href: "/#certyfikaty" },
   ],
   risk: {
     title: "Jak ograniczam ryzyko",
@@ -28,7 +28,7 @@ const en: Offer = {
     { value: "2,000+ leads", label: "A clinic's system, since August 2026", href: "/projekty/formularze-crm-powiadomienia/" },
     { value: "5,000+ calls", label: "Turned into text for a call center", href: "/projekty/call-center-analiza-rozmow/" },
     { value: "227 shops, 14 routes", label: "A dairy's system, in development", href: "/projekty/mleczarnia-automatyzacja-zamowien/" },
-    { value: "ISO/IEC 42001", label: "Internal auditor, exam passed", href: "/#certyfikaty" },
+    { value: "ISO/IEC 42001", label: "Certified internal auditor", href: "/#certyfikaty" },
   ],
   risk: {
     title: "How I limit the risk",
