@@ -27,8 +27,8 @@ const content = {
     hero: {
       eyebrow: "Automatyzacje i agenci AI dla firm · Łódź i zdalnie",
       note: "Pierwsza rozmowa jest bezpłatna. Odpowiadam w ciągu 3 dni roboczych.",
-      title: "Automatyzuję zgłoszenia, zamówienia i powtarzalne pytania. Decyzje zostają po stronie człowieka.",
-      lead: "Łączę AI z programami, których Twoja firma już używa. Zaczynamy od jednego procesu.",
+      title: "Powtarzalną pracę oddaj systemowi. Decyzje zostaw ludziom.",
+      lead: "Automatyzuję zgłoszenia, zamówienia i powtarzalne pytania klientów, łącząc programy, których Twoja firma już używa. Ważne decyzje nadal zatwierdza człowiek.",
       photo,
       photoAlt: "Robert Świeboda — portret na ciemnym tle",
     },
@@ -38,9 +38,9 @@ const content = {
       photoAlt: "Robert Świeboda w czarnej koszuli na ciemnym tle",
       title: "Kto za tym stoi",
       paragraphs: [
-        "Prowadzę wdrożenie od pierwszej rozmowy do codziennej opieki: ustalam zakres z klientem, łączę systemy i odpowiadam za to, żeby działały po uruchomieniu. Pracuję z Łodzi i zdalnie.",
-        "Przez ponad rok budowałem system transkrypcji i analizy rozmów dla call center. Od lipca 2026 roku pracuję w agencji marketingowej i prowadzę własne projekty. Komercyjnie pracuję od 2025 roku, a równolegle studiuję informatykę na Politechnice Łódzkiej.",
-        "Na co dzień pracuję z agentami AI: one piszą kod, a ja ustalam wymagania, pilnuję testów i decyduję, co trafia do użytku.",
+        "Prowadzę wdrożenie od pierwszej rozmowy po opiekę nad działającym systemem: ustalam zakres, łączę programy i odpowiadam za to, żeby całość działała po uruchomieniu. Działam z Łodzi i zdalnie.",
+        "Od maja 2025 do lipca 2026 współpracowałem z call center S8lls, dla którego w ciągu 4–5 miesięcy zbudowałem system transkrypcji i analizy rozmów; w kampanii dla firmy z branży OZE obsłużył on ponad 5 000 rozmów w trzy miesiące. Od lipca 2026 łączę współpracę z agencją marketingową z projektami freelance, a równolegle studiuję informatykę na Politechnice Łódzkiej.",
+        "Kod powstaje z pomocą agentów AI. Wymagania, testy i decyzje o tym, co trafia do użytku, należą do mnie.",
       ],
     },
     proofs: [
@@ -84,8 +84,8 @@ const content = {
     hero: {
       eyebrow: "Automation and AI agents for companies · Łódź, Poland and remote",
       note: "The first call is free. I reply within 3 working days.",
-      title: "I automate leads, orders and repeated questions. The decisions stay with people.",
-      lead: "I connect AI with the programs your company already uses. We start with one process.",
+      title: "Let the system handle repetitive work. Leave decisions to people.",
+      lead: "I automate enquiries, orders and repetitive customer questions by connecting the software your company already uses. People still approve the decisions that matter.",
       photo,
       photoAlt: "Robert Świeboda — portrait on a dark background",
     },
@@ -94,9 +94,9 @@ const content = {
       photoAlt: "Robert Świeboda in a black shirt on a dark background",
       title: "Who is behind this",
       paragraphs: [
-        "I run a project from the first call to everyday care: I agree the scope with the client, connect the systems and make sure they keep working after launch. I work from Łódź, Poland and remotely.",
-        "I spent over a year building a call transcription and analysis system for a call center. Since July 2026 I have worked at a marketing agency and run my own projects. I have worked commercially since 2025 and study computer science at Lodz University of Technology.",
-        "I work with AI agents every day: they write the code, while I set the requirements, look after the tests and decide what goes into use.",
+        "I lead each implementation from the first conversation to ongoing care: I define the scope, connect the systems and take responsibility for keeping everything running after launch. I am based in Łódź and work remotely.",
+        "From May 2025 to July 2026, I worked with the S8lls call centre, where I built a call transcription and analysis system over four to five months; during a campaign for a renewable-energy company, it processed more than 5,000 calls in three months. Since July 2026, I have combined work with a marketing agency with freelance projects, while studying computer science at Lodz University of Technology.",
+        "The code is developed with the help of AI agents. Requirements, testing and decisions about what goes into production are mine.",
       ],
     },
     proofs: [
