@@ -49,7 +49,7 @@ export function caseMetadata(lang: Lang, slug: string) {
   const p = getProject(lang, slug);
   if (!p) return {};
   const meta = pageMetadata(lang, `/projekty/${slug}/`, p.title, p.description);
-  return { ...meta, openGraph: { ...meta.openGraph, title: p.title, description: p.description } };
+  return meta;
 }
 
 export function CaseView({ lang, slug }: { lang: Lang; slug: string }) {

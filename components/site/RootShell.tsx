@@ -19,15 +19,21 @@ export const fontClasses = `${rubik.variable} ${lato.variable} ${mono.variable}`
 /** Pełny adres strony z basePath (GitHub Pages: /portfolio). */
 export const absoluteUrl = (path: string) => `${site.url}${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
+const profileTitle = (lang: Lang) => {
+  const role = ui[lang].meta.title;
+  return `${site.name}, ${role.charAt(0).toLocaleLowerCase(lang)}${role.slice(1)}`;
+};
+
 /** Metadane strony w danym języku + linki do wersji w drugim języku (hreflang). */
 /** Technologie w stopce; każda występuje w opisanych projektach. */
 const TECHNOLOGIES: (string | Record<Lang, string>)[] = ["n8n", "Make", "Python", "TypeScript", "Node.js", { pl: "API modeli językowych", en: "Language-model APIs" }, "Docker", "Linux", "PostgreSQL", "Grafana", "Prometheus", "Twilio", "Meta", "WordPress"];
 
 export function pageMetadata(lang: Lang, path: string, title?: string, description?: string): Metadata {
   const t = ui[lang];
+  const fullTitle = title ? `${title.replace(/[.!?]+$/, "")}. ${site.name}` : profileTitle(lang);
   return {
     metadataBase: new URL(site.url),
-    title: title ? `${title} — ${site.name}` : `${site.name} — ${t.meta.title}`,
+    title: fullTitle,
     description: description ?? t.meta.description,
     alternates: {
       canonical: absoluteUrl(localePath(lang, path)),
@@ -39,12 +45,12 @@ export function pageMetadata(lang: Lang, path: string, title?: string, descripti
       alternateLocale: ui[lang === "pl" ? "en" : "pl"].ogLocale,
       siteName: site.name,
       url: absoluteUrl(localePath(lang, path)),
-      title: title ?? `${site.name} — ${t.meta.title}`,
+      title: fullTitle,
       description: description ?? t.meta.description,
       images: [ogImage(lang)],
     },
     // Tytuł i opis Twitter/X dziedziczy z openGraph.
-    twitter: { card: "summary_large_image", images: [ogImage(lang).url] },
+    twitter: { card: "summary_large_image", title: fullTitle, images: [ogImage(lang).url] },
     // Weryfikacja w Google Search Console (usługa z prefiksem URL /portfolio/).
     verification: { google: "-IpzjN2ytYiOnXmOSaxvfga-AztQuy-pS_xrmYrN5fs" },
   };
@@ -52,7 +58,7 @@ export function pageMetadata(lang: Lang, path: string, title?: string, descripti
 
 /** Grafika podglądu linku (1200×630) w danym języku, z pełnym adresem. */
 function ogImage(lang: Lang) {
-  return { url: absoluteUrl(`/images/og-${lang}.png`), width: 1200, height: 630, alt: `${site.name} — ${ui[lang].meta.title}` };
+  return { url: absoluteUrl(`/images/og-${lang}.png`), width: 1200, height: 630, alt: profileTitle(lang) };
 }
 
 /** Dane strukturalne strony profilu (schema.org ProfilePage + Person); tylko potwierdzone dane. */
@@ -61,6 +67,7 @@ export function profileJsonLd(lang: Lang) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
+    name: profileTitle(lang),
     url,
     inLanguage: ui[lang].htmlLang,
     mainEntity: {
